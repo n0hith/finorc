@@ -426,6 +426,18 @@ just under the measured baseline. Raise them when the baseline improves.
   counts as a match, and "ai" matches "said", so almost any query "finds"
   snippets. Calling `rank()` alone would make answerability look perfect,
   which is why the eval also requires a shared content word.
-- *Feeds: two of the four production feeds were dead at snapshot time*
-  (MarketWatch HTTP 400, Yahoo Finance HTTP 404). `rss_source` fails open as
-  designed, so a live run silently uses half its sources.
+- *Two of the four feeds were dead, and nothing said so. Fixed.* At
+  snapshot time MarketWatch returned HTTP 400 and Yahoo Finance HTTP 404.
+  `rss_source` failed open as designed, but only through a `logger.warning`
+  that nothing displayed, so live runs had silently been using half their
+  sources. Now every feed failure prints a `WARNING: news feed '...' failed`
+  line to stderr. The run still continues, because one dead feed shouldn't
+  kill a research question, but it can no longer pass for a healthy run.
+  Replacements: MarketWatch's official feed hosted by Dow Jones
+  (`feeds.content.dowjones.io/public/rss/mw_topstories`), and Yahoo's
+  headline feed scoped to `^GSPC`. Yahoo has retired all of its general
+  news RSS URLs, and the S&P 500 feed returns market-wide news. All four
+  feeds were confirmed live on 2026-11-30 (59 snippets, up from 30). The
+  frozen eval corpus was deliberately *not* re-snapshotted: it is a fixed
+  test set, and changing it would invalidate the labeled cases and the
+  recordings.

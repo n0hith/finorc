@@ -18,7 +18,7 @@ Design notes:
   query by keyword overlap, then returns the top `limit`. The data is real;
   the relevance ranking is still a simple heuristic, same as Phase 1.
 - **Fails open to an empty list, per feed and overall.** A dead/slow/malformed
-  feed is logged and skipped rather than raising - one bad feed shouldn't
+  feed is skipped with a loud stderr warning rather than raising - one bad feed shouldn't
   break a research run. If every feed fails, or nothing overlaps the query,
   `fetch` returns `[]` rather than silently falling back to fake data: the
   Analyst then has to say "no relevant data" honestly instead of the pipeline
@@ -40,8 +40,8 @@ Design notes:
 
 from __future__ import annotations
 
-import logging
 import re
+import sys
 import time
 import urllib.request
 from html import unescape
@@ -51,12 +51,15 @@ import feedparser
 from finagent.analysis import finbert
 from finagent.orchestration.context import DataSnippet
 
-logger = logging.getLogger(__name__)
-
 _FEEDS: list[tuple[str, str]] = [
     ("CNBC", "https://www.cnbc.com/id/100003114/device/rss/rss.html"),
-    ("MarketWatch", "http://feeds.marketwatch.com/marketwatch/topstories/"),
-    ("Yahoo Finance", "https://finance.yahoo.com/news/rssindex"),
+    # MarketWatch's own feeds.marketwatch.com URL started redirecting to an
+    # HTTP 400 (found 2026-11-30); this is its official feed, hosted by Dow Jones.
+    ("MarketWatch", "https://feeds.content.dowjones.io/public/rss/mw_topstories"),
+    # Yahoo retired its general news RSS (every /news/rss* URL returns 404 as of
+    # 2026-11-30). Its headline feed still works per ticker. Scoped to ^GSPC
+    # (S&P 500), it returns market-wide news rather than one company's.
+    ("Yahoo Finance", "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC&region=US&lang=en-US"),
     ("Investing.com", "https://www.investing.com/rss/news.rss"),
 ]
 
@@ -82,6 +85,27 @@ def _parse_published_at(entry) -> str:
     if parsed is not None:
         return time.strftime("%Y-%m-%d", parsed)
     return entry.get("published", "")
+
+
+def _warn_feed_failure(name: str, url: str, exc: Exception) -> None:
+    """Print a feed failure to stderr where it can't be missed.
+
+    This was a `logger.warning` before. With no logging config, that went to
+    Python's last-resort handler, and under uvicorn it could be filtered out
+    entirely, so two dead feeds went unnoticed until the Phase 6 corpus
+    snapshot. Failing open is still the right behavior (one dead feed
+    shouldn't kill a research run), but it has to be loud: a run that
+    silently uses half its sources looks exactly like a healthy one.
+
+    Failures aren't cached, so a feed that stays down warns on every fetch
+    (once per Analyst sub-task). That repetition is deliberate.
+    """
+    print(
+        f"WARNING: news feed '{name}' failed and was skipped ({type(exc).__name__}: {exc}). "
+        f"Research results will be based on fewer sources. URL: {url}",
+        file=sys.stderr,
+        flush=True,
+    )
 
 
 def _fetch_one_feed(name: str, url: str) -> list[DataSnippet]:
@@ -118,7 +142,7 @@ def _fetch_one_feed(name: str, url: str) -> list[DataSnippet]:
                 )
             )
     except Exception as exc:
-        logger.warning("RSS fetch failed for %s (%s): %s", name, url, exc)
+        _warn_feed_failure(name, url, exc)
         return []
 
     _feed_cache[url] = (time.monotonic(), snippets)
