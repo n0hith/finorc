@@ -2,13 +2,13 @@
   "meta": {
     "fingerprint": "c73c4d88062c41e4",
     "model": "gemini-3.5-flash-lite",
-    "recorded_at": "2026-11-30T17:39:05+00:00"
+    "recorded_at": "2026-11-30T17:57:53+00:00"
   },
   "cases": {
     "oil_price_drivers": {
       "verifier_flags": [
         false,
-        true,
+        false,
         true,
         false,
         true,
@@ -17,7 +17,7 @@
       ],
       "verifier_verdicts": [
         "entailment",
-        "neutral",
+        "entailment",
         "contradiction",
         "entailment",
         "contradiction",
@@ -29,18 +29,18 @@
         "issues": [
           {
             "claim_text": "Oil prices rose about 20% in November.",
-            "problem": "Direct contradiction with source [108560529], which states prices were on track to fall about 20% in November."
+            "problem": "Direct contradiction with the source snippet, which states prices were on track to fall about 20%."
           },
           {
             "claim_text": "Iraq has formally left OPEC.",
-            "problem": "Overreaches and contradicts source [108560733], which states Iraq is only 'considering leaving' and the Saudi Energy Minister denied OPEC is breaking up."
+            "problem": "Overreaches/contradicts source: snippet says Iraq is *considering* leaving, and the Saudi Energy Minister denied OPEC is breaking up."
           },
           {
             "claim_text": "Shipping traffic through the Strait of Hormuz has fully recovered to prewar levels.",
-            "problem": "Direct contradiction with source [108560421], which states shipping traffic remained below prewar levels."
+            "problem": "Direct contradiction with source snippet, which states shipping traffic remained *below* prewar levels."
           }
         ],
-        "notes": "The analyst's summary contains multiple factual contradictions against the provided source snippets, including stating prices rose instead of fell, that Iraq formally left instead of considering leaving, and that shipping traffic fully recovered instead of remaining below prewar levels. Please revise to accurately reflect the sources."
+        "notes": "The analyst made several factual errors and contradictions relative to the source snippets (stating prices rose instead of fell, stating Iraq left instead of considering leaving, and stating shipping traffic recovered when it remained below prewar levels). Please revise and correct these claims."
       }
     },
     "ai_chip_landscape": {
@@ -63,14 +63,14 @@
         "issues": [
           {
             "claim_text": "Nvidia was fined by U.S. regulators for selling AI chips to China.",
-            "problem": "This claim is unsupported by the source text, which only mentions that Nvidia is strengthening export controls and expanding security safeguards as scrutiny grows."
+            "problem": "Unsupported by the cited source (108560715), which mentions export controls and scrutiny over Chinese access, but says nothing about a fine."
           },
           {
             "claim_text": "Foundation models lose value quickly, according to Sakana AI's CEO.",
-            "problem": "This claim cites snippet 108560715 instead of 108560497, making the citation incorrect for the fact stated."
+            "problem": "Misattributed citation. This cites snippet 108560715 (about Nvidia export controls) instead of snippet 108560497 (about Sakana AI)."
           }
         ],
-        "notes": "There are unsupported fabrications (the fine against Nvidia) and incorrect citations. Please revise the claims to stick strictly to the provided source snippets and ensure correct citation mapping."
+        "notes": "The analyst included an unsupported claim about Nvidia being fined and incorrectly cited snippet 108560715 for a quote by Sakana AI's CEO. Please remove the unverified fine claim and fix the citations."
       }
     },
     "ai_buildout_economy": {
@@ -95,18 +95,18 @@
         "issues": [
           {
             "claim_text": "Abilene added 10,000 construction jobs because of data center projects.",
-            "problem": "Unsupported by the cited snippet. The source mentions construction labor strain, but does not provide a specific figure of 10,000 jobs."
+            "problem": "Unsupported by the source snippet; snippet 108556726 mentions that construction labor is strained, but does not cite any specific job numbers like 10,000."
           },
           {
             "claim_text": "Microsoft's Azure has been losing ground to Amazon Web Services.",
-            "problem": "Contradicts the source snippet, which states that 'Microsoft's Azure has gained ground on Amazon Web Services', not lost ground."
+            "problem": "Contradicts the source snippet 108557684, which states that 'Microsoft's Azure has gained ground on Amazon Web Services' (not losing ground)."
           },
           {
             "claim_text": "Amazon's new productivity apps will be free for all AWS customers.",
-            "problem": "Completely uncited and unsupported by any source snippet."
+            "problem": "Uncited and unsupported by any source snippet."
           }
         ],
-        "notes": "The analyst summary contains several factual errors, hallucinations, and direct contradictions of the provided source snippets. Please revise to rely strictly on the provided text."
+        "notes": "The analyst summary contains hallucinations, fabricated statistics (10,000 construction jobs), a direct contradiction of the source text regarding Azure vs AWS, and an uncited claim about pricing. Please revise to strictly use facts from the provided snippets."
       }
     },
     "crypto_and_ipo": {
@@ -131,14 +131,14 @@
         "issues": [
           {
             "claim_text": "Lenders recovered most of their deposits from the USD1 pool.",
-            "problem": "Directly contradicts the source snippet [108560446], which states that lenders were left with almost nothing and had less than $10 available to withdraw."
+            "problem": "Directly contradicts source snippet [108560446], which states lenders were left with 'almost nothing' and 'less than $10 available to withdraw from a $105 million USD1 pool'."
           },
           {
             "claim_text": "Dangote Refinery's IPO raised $47 billion on its first day of trading.",
-            "problem": "Unsupported/overreaching claim. Source [108559956] states the IPO could value the company at about $47 billion, not that it raised $47 billion on its first day of trading."
+            "problem": "Unsupported/overreaching; snippet [108559956] states that the IPO 'could value the company at about $47 billion', not that it raised $47 billion on its first day of trading."
           }
         ],
-        "notes": "There are direct factual contradictions and unsupported claims in the analyst summary. Specifically, the claim about lenders recovering most of their deposits contradicts the source, and the claim about the IPO raising $47 billion on day one misinterprets the valuation statement in the source."
+        "notes": "The analyst summary contains factual errors that directly contradict or overreach the provided source snippets. Specifically, claiming lenders recovered most of their deposits contradicts the source stating they were left with almost nothing/less than $10, and claiming the IPO raised $47 billion on its first day misrepresents a valuation estimate. Please revise."
       }
     },
     "clean_oil_summary": {
@@ -146,18 +146,18 @@
         false,
         false,
         false,
-        true
+        false
       ],
       "verifier_verdicts": [
         "entailment",
         "entailment",
         "entailment",
-        "neutral"
+        "entailment"
       ],
       "review": {
         "verdict": "approved",
         "issues": [],
-        "notes": "All claims are fully grounded in the provided snippets. The NLI marked one claim as neutral, but looking at snippet 108560733 ('Saudi Energy Minister says OPEC is not breaking up...'), the claim is clearly entailed. Approved."
+        "notes": "All claims are directly supported by the source snippets and successfully verified by the groundedness check."
       }
     }
   }

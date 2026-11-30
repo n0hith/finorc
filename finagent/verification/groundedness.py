@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal
 
-from finagent.orchestration.context import AnalystOutput
+from finagent.orchestration.context import AnalystOutput, DataSnippet
 from finagent.verification.nli import classify
 
 Verdict = Literal["entailment", "neutral", "contradiction", "uncited"]
@@ -43,6 +43,18 @@ class GroundednessReport:
         return [c for c in self.claim_verifications if c.flagged]
 
 
+def _premise(snippet: DataSnippet) -> str:
+    """The text a claim is checked against: headline plus body, just as the Analyst saw it.
+
+    Phase 6's eval found that checking against `snippet.text` alone flagged
+    every claim supported only by the headline (2/2 title-only claims). The
+    Analyst is shown both, and is allowed to cite either. Some feeds
+    (Investing.com) ship headline-only items with an empty body, so in that
+    case the title is the whole premise.
+    """
+    return f"{snippet.title}. {snippet.text}" if snippet.text else snippet.title
+
+
 def verify(output: AnalystOutput) -> GroundednessReport:
     snippets_by_id = {s.id: s for s in output.snippets_used}
     verifications: list[ClaimVerification] = []
@@ -57,7 +69,7 @@ def verify(output: AnalystOutput) -> GroundednessReport:
             )
             continue
 
-        scored = [(snippet.id, classify(snippet.text, claim.text)) for snippet in cited]
+        scored = [(snippet.id, classify(_premise(snippet), claim.text)) for snippet in cited]
         entailments = [(sid, result) for sid, result in scored if result.label == "entailment"]
 
         if entailments:

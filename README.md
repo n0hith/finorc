@@ -392,12 +392,36 @@ just under the measured baseline. Raise them when the baseline improves.
 
 **Findings from the first run (2026-11-30):**
 
-- *Verifier: precision 83%, recall 100% (tp=10 fp=2 fn=0 tn=16).* Both
-  false positives are claims supported only by the snippet's **title**.
-  `groundedness.verify()` uses `snippet.text` as the NLI premise and never
-  sees the title, even though the Analyst gets both. The heavy-paraphrase
-  case passed, so the paraphrase problem noted in Phase 3 didn't appear on
-  this set. The title blind spot did.
+- *Verifier ignored snippet titles. Fixed.* Both false positives in the
+  first run were claims supported only by the snippet's **title**.
+  `groundedness.verify()` used `snippet.text` as the NLI premise and never
+  saw the headline, even though the Analyst is shown both and may cite
+  either. The premise is now `"{title}. {text}"`, or just the title for
+  headline-only items, which some Investing.com entries are. The
+  heavy-paraphrase case passed both before and after, so the paraphrase
+  problem noted in Phase 3 didn't show up on this set.
+
+  | Verifier, 28 labeled claims | Before (body only) | After (title + body) |
+  |---|---|---|
+  | Precision | 83% (10/12) | **100%** (10/10) |
+  | Recall | 100% (10/10) | 100% (10/10) |
+  | Accuracy | 93% (26/28) | **100%** (28/28) |
+  | Title-only claims passed | 0/2 | 2/2 |
+
+  | Critic (gemini-3.5-flash-lite) | Before | After (re-recorded) |
+  |---|---|---|
+  | Verdict accuracy | 5/5 | 5/5 |
+  | Catch rate | 10/10 | 10/10 |
+  | False-alarm rate | 0/18 | 0/18 |
+  | Verifier false flags it overrode | 2/2 | n/a (no false flags left) |
+
+  The Critic was already overriding the two spurious flags itself, so the
+  pipeline's final verdicts didn't change. The fix makes the verifier a
+  trustworthy signal on its own instead of one the Critic has to second-
+  guess. The Critic was re-recorded after the fix because its recording
+  stores the verifier flags it was shown. 100% on 28 claims is a small set
+  passing, not proof the verifier is solved; the paraphrase weakness is
+  still real and needs harder cases to measure.
 - *Ranking: `rss_source.rank()` counts stopwords and substrings.* "the"
   counts as a match, and "ai" matches "said", so almost any query "finds"
   snippets. Calling `rank()` alone would make answerability look perfect,

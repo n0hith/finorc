@@ -22,10 +22,12 @@ import pytest
 from finagent.evals import fixtures, graders, recordings
 from finagent.verification.groundedness import verify
 
-# Baseline 2026-11-30: precision 0.83 (10/12), recall 1.00 (10/10). The two
-# false positives are both title-only claims (see README, Phase 6).
-VERIFIER_MIN_RECALL = 0.9
-VERIFIER_MIN_PRECISION = 0.8
+# Baseline 2026-11-30, after the title+body premise fix: precision 1.00 (10/10),
+# recall 1.00 (10/10). Before the fix precision was 0.83 (see README, Phase 6).
+# Deterministic (local NLI), but the floors still allow one miss so a model
+# or tokenizer update doesn't need a same-day fix.
+VERIFIER_MIN_RECALL = 0.9      # 9/10
+VERIFIER_MIN_PRECISION = 0.9   # 10/11
 
 # Baseline 2026-11-30, gemini-3.5-flash-lite: Critic verdicts 5/5, catch 10/10,
 # false alarms 0/18, overrides 2/2. Planner coverage 9/9, answerability 5/8.
