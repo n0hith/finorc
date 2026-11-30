@@ -56,7 +56,9 @@ def main() -> None:
 def _critic(cases, verbose: bool) -> None:
     meta, reviews, flags = recordings.load_critic()
     print(f"\nCritic (recorded {meta['recorded_at']}, {meta['model']})")
-    for reason in recordings.staleness(meta, recordings.critic_fingerprint(), "critic"):
+    for reason in recordings.staleness(
+        meta, recordings.critic_fingerprint(), "critic", current_verifier=recordings.verifier_fingerprint()
+    ):
         print(f"  STALE: {reason}")
     c = graders.grade_critic(cases, reviews, flags)
     print(f"  verdict accuracy {_pct(c.verdict_accuracy)}  ({c.verdicts_correct}/{c.cases})")

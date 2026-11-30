@@ -364,7 +364,14 @@ agent's system prompt and output schema. If either changes,
 `tests/test_evals.py` fails with "re-record", so CI can't keep passing on
 outputs from a prompt that no longer exists. The model works the same way:
 each recording stores the model name, and replay fails with "re-record" if
-that no longer matches `config.GEMINI_MODEL`. One honest caveat: CI tests the
+that no longer matches `config.GEMINI_MODEL`. The Critic recording also stores a
+fingerprint of the groundedness verifier (`groundedness.py` + `nli.py`),
+because the verifier's flags are part of the Critic's input. Change the
+verifier's logic and CI says "re-record the Critic". The fingerprint hashes
+the code's syntax tree with docstrings stripped, so editing comments or docs
+doesn't force a re-record, but changing a premise, a threshold or the NLI
+model name does. That would have caught the stale Critic recording after the
+title + body fix, which was only spotted by hand. One honest caveat: CI tests the
 graders and catches regressions in the recordings. It does not re-measure
 the live model on every push. That only happens when someone re-records.
 

@@ -63,7 +63,9 @@ def test_verifier_accuracy() -> None:
 def test_critic_recording_is_fresh() -> None:
     _require_recording("critic.json")
     meta, _, _ = recordings.load_critic()
-    reasons = recordings.staleness(meta, recordings.critic_fingerprint(), "critic")
+    reasons = recordings.staleness(
+        meta, recordings.critic_fingerprint(), "critic", current_verifier=recordings.verifier_fingerprint()
+    )
     assert not reasons, "\n".join(reasons)
 
 
