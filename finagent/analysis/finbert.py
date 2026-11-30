@@ -23,12 +23,18 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer
 from finagent.orchestration.context import SentimentScore
 
 _MODEL_NAME = "ProsusAI/finbert"
+_MODEL_REVISION = "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031"
+"""Exact Hub commit, pinned so the weights can't change under the evals.
+
+Without it, `from_pretrained` follows the repo's `main` branch, and a new
+upload would silently change outputs. This is the commit the Phase 6
+baselines were measured on (pinned 2026-12-01)."""
 
 
 @lru_cache(maxsize=1)
 def _load_model() -> tuple[AutoTokenizer, AutoModelForSequenceClassification]:
-    tokenizer = AutoTokenizer.from_pretrained(_MODEL_NAME)
-    model = AutoModelForSequenceClassification.from_pretrained(_MODEL_NAME)
+    tokenizer = AutoTokenizer.from_pretrained(_MODEL_NAME, revision=_MODEL_REVISION)
+    model = AutoModelForSequenceClassification.from_pretrained(_MODEL_NAME, revision=_MODEL_REVISION)
     model.eval()
     return tokenizer, model
 

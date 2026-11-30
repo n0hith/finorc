@@ -1,7 +1,23 @@
+# CPU-only torch wheels. On Linux (CI), pip resolves torch==2.13.0 to the
+# 2.13.0+cpu wheel from this index (a local label sorts higher), so CI skips the
+# ~2GB CUDA build. On Windows the PyPI wheel is already CPU-only.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
 google-genai>=1.0.0
 python-dotenv>=1.0.1
 fastapi>=0.115.0
 uvicorn>=0.32.0
-transformers>=4.44.0
-torch>=2.2.0
 feedparser>=6.0.0
+
+# Pinned exactly: the local-model stack behind the NLI groundedness verifier
+# (and FinBERT, which uses the same libraries). A version bump here can change
+# verifier outputs without touching any repo code, which the eval
+# recordings' verifier fingerprint can't see. Versions are the ones installed
+# when the Phase 6 baselines were measured. Bump deliberately, then re-run
+# `python scripts/run_evals.py` and re-record the Critic.
+torch==2.13.0
+transformers==5.15.0
+tokenizers==0.22.2
+huggingface_hub==1.27.0
+safetensors==0.8.0
+numpy==2.4.6

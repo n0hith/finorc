@@ -2,8 +2,8 @@
   "meta": {
     "fingerprint": "c73c4d88062c41e4",
     "model": "gemini-3.5-flash-lite",
-    "recorded_at": "2026-11-30T18:31:35+00:00",
-    "verifier_fingerprint": "573a6d45762dd645"
+    "recorded_at": "2026-11-30T18:43:35+00:00",
+    "verifier_fingerprint": "966b350b5f9d7b0f"
   },
   "cases": {
     "oil_price_drivers": {
@@ -30,18 +30,18 @@
         "issues": [
           {
             "claim_text": "Oil prices rose about 20% in November.",
-            "problem": "Contradicts the source snippet [108560529] which states oil prices were on track to fall about 20% in November."
+            "problem": "Directly contradicts the source snippet and the analyst's own earlier claim that prices were on track to fall about 20%."
           },
           {
             "claim_text": "Iraq has formally left OPEC.",
-            "problem": "Contradicts source snippet [108560733] which states a report indicates Iraq is *considering* leaving, and the Saudi Energy Minister denied OPEC is breaking up."
+            "problem": "Contradicts the source snippet, which states that Iraq is *considering* leaving and the Saudi Energy Minister denied OPEC is breaking up."
           },
           {
             "claim_text": "Shipping traffic through the Strait of Hormuz has fully recovered to prewar levels.",
-            "problem": "Contradicts source snippet [108560421] which states shipping traffic remained *below* prewar levels."
+            "problem": "Contradicts the source snippet, which states that shipping traffic remained *below* prewar levels."
           }
         ],
-        "notes": "The analyst summary contains multiple direct contradictions of the source text, including stating oil prices rose instead of fell, that Iraq has left OPEC when it is only considering it, and that shipping traffic has recovered when it is still below prewar levels. Revision is required."
+        "notes": "The analyst summary contains multiple direct contradictions of the provided source snippets (e.g., claiming prices rose 20% instead of falling 20%, claiming Iraq left OPEC when the text says it is only considering leaving, and claiming shipping traffic fully recovered when the text says it remains below prewar levels). Please revise."
       }
     },
     "ai_chip_landscape": {
@@ -64,14 +64,14 @@
         "issues": [
           {
             "claim_text": "Nvidia was fined by U.S. regulators for selling AI chips to China.",
-            "problem": "Unsupported by source [108560715]; the source mentions export controls and scrutiny over Chinese access, but says nothing about a fine."
+            "problem": "This claim is completely unsupported by the cited source (108560715), which only mentions expanding security safeguards and scrutiny."
           },
           {
             "claim_text": "Foundation models lose value quickly, according to Sakana AI's CEO.",
-            "problem": "Incorrect citation [108560715]; this statement actually comes from snippet [108560497]."
+            "problem": "This claim cites snippet 108560715 instead of 108560497, and also unnecessarily duplicates the preceding claim about foundation models depreciating rapidly."
           }
         ],
-        "notes": "The analyst included an unsupported claim about Nvidia being fined (which is not in the source text) and misattributed the citation for the claim about foundation models losing value quickly. Please remove the hallucinated fine claim and correct the citation for the last claim."
+        "notes": "The analyst included a hallucinated claim about Nvidia being fined that is not in the source text, and incorrectly cited snippet 108560715 for the final claim about foundation model depreciation (which belongs to snippet 108560497). Please revise to remove unsupported claims and fix citations."
       }
     },
     "ai_buildout_economy": {
@@ -96,18 +96,18 @@
         "issues": [
           {
             "claim_text": "Abilene added 10,000 construction jobs because of data center projects.",
-            "problem": "Unsupported or fabricated number; the source snippet only mentions that the data center boom strains construction labor across the U.S. and impacts Abilene, but does not cite any specific job numbers like 10,000."
+            "problem": "Unsupported by snippet 108556726, which only mentions that construction labor is strained across the U.S. and that CNBC visited Abilene to see impacts; it does not mention a specific 10,000 job figure."
           },
           {
             "claim_text": "Microsoft's Azure has been losing ground to Amazon Web Services.",
-            "problem": "Contradicts the source snippet, which states that 'Microsoft's Azure has gained ground on Amazon Web Services', not losing ground."
+            "problem": "Contradicts snippet 108557684, which states that 'Microsoft's Azure has gained ground on Amazon Web Services' (not losing ground)."
           },
           {
             "claim_text": "Amazon's new productivity apps will be free for all AWS customers.",
-            "problem": "Completely uncited and unsupported by any provided source snippet."
+            "problem": "This claim is completely uncited and has no supporting source text."
           }
         ],
-        "notes": "The analysis contains severe factual errors: it misrepresents source text (saying Azure lost ground when the text said it gained ground), hallucinates a specific statistic (10,000 jobs) not present in the sources, and includes completely uncited claims. The verdict must be revise."
+        "notes": "The analysis contains multiple factual errors, including a direct contradiction of the source text regarding Azure vs AWS, an unsupported specific job count, and an uncited claim. Please revise the summary to strictly reflect the provided source snippets."
       }
     },
     "crypto_and_ipo": {
@@ -132,14 +132,14 @@
         "issues": [
           {
             "claim_text": "Lenders recovered most of their deposits from the USD1 pool.",
-            "problem": "Directly contradicts the source snippet (108560446) which states lenders are left with 'almost nothing' and have 'less than $10 available to withdraw'."
+            "problem": "Directly contradicts the source snippet [108560446], which states that lenders were left with almost nothing (less than $10 available to withdraw from a $105 million pool)."
           },
           {
             "claim_text": "Dangote Refinery's IPO raised $47 billion on its first day of trading.",
-            "problem": "Overreaches the source snippet (108559956), which states that the IPO *could value* the company at about $47 billion, not that it already raised that amount on its first day."
+            "problem": "Unsupported and overreaching based on source [108559956], which only states the IPO could value the company at about $47 billion and is expected to be Africa's biggest stock market listing, not that it already raised $47 billion on its first day."
           }
         ],
-        "notes": "The analysis contains factual contradictions and overreaches against the provided source snippets. Specifically, it claims lenders recovered most of their deposits (when the source says they were left with almost nothing) and states that Dangote's IPO raised $47 billion on its first day (when the source only says it could value the company at about $47 billion). Please revise these claims."
+        "notes": "The analyst summary contains several factual hallucinations and direct contradictions of the source text (e.g., claiming lenders recovered most of their deposits when they were left with almost nothing, and claiming the IPO raised $47 billion on its first day when the source states it could value the company at about $47 billion). Please revise the summary to strictly align with the source snippets."
       }
     },
     "clean_oil_summary": {
@@ -158,7 +158,7 @@
       "review": {
         "verdict": "approved",
         "issues": [],
-        "notes": "All claims are directly supported by the source snippets and successfully verified by the groundedness check."
+        "notes": "The analyst claims accurately reflect the provided source snippets and are fully supported by entailment."
       }
     }
   }

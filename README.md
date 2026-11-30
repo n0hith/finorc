@@ -371,7 +371,15 @@ verifier's logic and CI says "re-record the Critic". The fingerprint hashes
 the code's syntax tree with docstrings stripped, so editing comments or docs
 doesn't force a re-record, but changing a premise, a threshold or the NLI
 model name does. That would have caught the stale Critic recording after the
-title + body fix, which was only spotted by hand. One honest caveat: CI tests the
+title + body fix, which was only spotted by hand.
+
+**Pinned so nothing outside the repo can shift the numbers.** The verifier
+fingerprint only sees repo code. A library upgrade or a new model upload on
+the Hub could change verifier outputs with no code diff at all, so
+`requirements.txt` pins the local-model stack exactly (torch 2.13.0 CPU,
+transformers 5.15.0, tokenizers, huggingface_hub, safetensors, numpy). Both
+models are pinned to a Hub commit via `revision=`: DeBERTa NLI at
+`6f5cf0a2`, FinBERT at `0bc2ac10`. One honest caveat: CI tests the
 graders and catches regressions in the recordings. It does not re-measure
 the live model on every push. That only happens when someone re-records.
 

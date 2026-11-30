@@ -17,11 +17,10 @@ jobs:
           python-version: "3.11"
           cache: pip
 
-      # CPU-only torch wheel (~200MB vs ~2GB for the default CUDA build); CI never needs a GPU.
+      # requirements.txt pins torch==2.13.0 and points at the CPU wheel index
+      # (~200MB vs ~2GB for the CUDA build); CI never needs a GPU.
       - name: Install dependencies
-        run: |
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -r requirements.txt -r requirements-dev.txt
+        run: pip install -r requirements.txt -r requirements-dev.txt
 
       # NLI (~370MB) + FinBERT weights, downloaded once and reused across runs.
       - name: Cache HuggingFace models

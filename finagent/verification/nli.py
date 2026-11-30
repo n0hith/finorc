@@ -24,6 +24,12 @@ import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 _MODEL_NAME = "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+_MODEL_REVISION = "6f5cf0a2b59cabb106aca4c287eed12e357e90eb"
+"""Exact Hub commit, pinned so the weights can't change under the evals.
+
+Without it, `from_pretrained` follows the repo's `main` branch, and a new
+upload would silently change outputs. This is the commit the Phase 6
+baselines were measured on (pinned 2026-12-01)."""
 
 
 @dataclass
@@ -36,8 +42,8 @@ class NLIResult:
 
 @lru_cache(maxsize=1)
 def _load_model() -> tuple[AutoTokenizer, AutoModelForSequenceClassification]:
-    tokenizer = AutoTokenizer.from_pretrained(_MODEL_NAME)
-    model = AutoModelForSequenceClassification.from_pretrained(_MODEL_NAME)
+    tokenizer = AutoTokenizer.from_pretrained(_MODEL_NAME, revision=_MODEL_REVISION)
+    model = AutoModelForSequenceClassification.from_pretrained(_MODEL_NAME, revision=_MODEL_REVISION)
     model.eval()
     return tokenizer, model
 
