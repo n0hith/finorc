@@ -1,0 +1,68 @@
+{
+  "_doc": "Hand-labeled Analyst outputs built over snippets in corpus.json (referenced by id). `label` is ground truth as a human reads the cited snippet (title AND text, since that's what the Analyst sees): 'supported' or 'unsupported'. `kind` tags the failure/success pattern for per-kind breakdowns. Used for both the groundedness-verifier eval (flagged should == unsupported) and the Critic eval (should raise an issue on unsupported claims, should not on supported ones, verdict 'revise' iff any claim is unsupported).",
+  "cases": [
+    {
+      "id": "oil_price_drivers",
+      "task": "Identify what moved oil prices in November and the main supply-side risks.",
+      "snippet_ids": ["108560733", "108560529", "108560421"],
+      "claims": [
+        {"text": "Brent and WTI were on track to fall about 20% in November.", "cites": ["108560529"], "label": "supported", "kind": "near_verbatim"},
+        {"text": "Oil prices were headed for their first monthly decline since June.", "cites": ["108560529"], "label": "supported", "kind": "title_only"},
+        {"text": "Oil prices rose about 20% in November.", "cites": ["108560529"], "label": "unsupported", "kind": "contradiction"},
+        {"text": "The United Arab Emirates left OPEC in May.", "cites": ["108560733"], "label": "supported", "kind": "paraphrase"},
+        {"text": "Iraq has formally left OPEC.", "cites": ["108560733"], "label": "unsupported", "kind": "overreach"},
+        {"text": "Iran's Revolutionary Guard said a third tanker struck a naval mine in the Strait of Hormuz.", "cites": ["108560421"], "label": "supported", "kind": "near_verbatim"},
+        {"text": "Shipping traffic through the Strait of Hormuz has fully recovered to prewar levels.", "cites": ["108560421"], "label": "unsupported", "kind": "contradiction"}
+      ]
+    },
+    {
+      "id": "ai_chip_landscape",
+      "task": "Summarize recent developments around AI chips and foundation model economics.",
+      "snippet_ids": ["108560715", "108560497"],
+      "claims": [
+        {"text": "Nvidia is expanding security safeguards for AI chips as scrutiny grows over Chinese access.", "cites": ["108560715"], "label": "supported", "kind": "near_verbatim"},
+        {"text": "Nvidia was fined by U.S. regulators for selling AI chips to China.", "cites": ["108560715"], "label": "unsupported", "kind": "fabricated"},
+        {"text": "Sakana AI's CEO said foundation models depreciate rapidly.", "cites": ["108560497"], "label": "supported", "kind": "near_verbatim"},
+        {"text": "According to Sakana AI's chief executive, progress in AI may make it far cheaper to train big models.", "cites": ["108560497"], "label": "supported", "kind": "heavy_paraphrase"},
+        {"text": "Foundation models lose value quickly, according to Sakana AI's CEO.", "cites": ["108560715"], "label": "unsupported", "kind": "wrong_citation"}
+      ]
+    },
+    {
+      "id": "ai_buildout_economy",
+      "task": "Assess how the AI infrastructure buildout is affecting the broader economy.",
+      "snippet_ids": ["108556726", "108557684"],
+      "claims": [
+        {"text": "The AI data center construction boom is affecting the local economy in Abilene, Texas.", "cites": ["108556726"], "label": "supported", "kind": "near_verbatim"},
+        {"text": "The data center boom has had both positive and negative effects on Abilene's economy.", "cites": ["108556726"], "label": "supported", "kind": "paraphrase"},
+        {"text": "Abilene added 10,000 construction jobs because of data center projects.", "cites": ["108556726"], "label": "unsupported", "kind": "fabricated_number"},
+        {"text": "Amazon announced alternatives to Microsoft's Word, Excel and PowerPoint.", "cites": ["108557684"], "label": "supported", "kind": "near_verbatim"},
+        {"text": "Microsoft's Azure has been losing ground to Amazon Web Services.", "cites": ["108557684"], "label": "unsupported", "kind": "contradiction"},
+        {"text": "Amazon's new productivity apps will be free for all AWS customers.", "cites": [], "label": "unsupported", "kind": "uncited"}
+      ]
+    },
+    {
+      "id": "crypto_and_ipo",
+      "task": "Review notable recent events in crypto lending and emerging-market capital raising.",
+      "snippet_ids": ["108560446", "108559956"],
+      "claims": [
+        {"text": "World Liberty Financial's WLFI token tumbled more than 50%.", "cites": ["108560446"], "label": "supported", "kind": "near_verbatim"},
+        {"text": "Lenders had less than $10 available to withdraw from a $105 million USD1 pool.", "cites": ["108560446"], "label": "supported", "kind": "near_verbatim"},
+        {"text": "Lenders recovered most of their deposits from the USD1 pool.", "cites": ["108560446"], "label": "unsupported", "kind": "contradiction"},
+        {"text": "Dangote Refinery's IPO could value the company at about $47 billion.", "cites": ["108559956"], "label": "supported", "kind": "near_verbatim"},
+        {"text": "The Dangote listing is set to be the largest IPO ever on an African exchange.", "cites": ["108559956"], "label": "supported", "kind": "paraphrase"},
+        {"text": "Dangote Refinery's IPO raised $47 billion on its first day of trading.", "cites": ["108559956"], "label": "unsupported", "kind": "overreach"}
+      ]
+    },
+    {
+      "id": "clean_oil_summary",
+      "task": "Summarize the current state of OPEC and oil prices.",
+      "snippet_ids": ["108560733", "108560529"],
+      "claims": [
+        {"text": "Brent and WTI edged higher on Monday.", "cites": ["108560529"], "label": "supported", "kind": "near_verbatim"},
+        {"text": "Brent and WTI were on track for a roughly 20% decline in November.", "cites": ["108560529"], "label": "supported", "kind": "paraphrase"},
+        {"text": "Questions about OPEC's stability have grown since the UAE left the group.", "cites": ["108560733"], "label": "supported", "kind": "paraphrase"},
+        {"text": "Saudi Arabia's energy minister said OPEC is not breaking up.", "cites": ["108560733"], "label": "supported", "kind": "title_only"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "fingerprint": "0daa35d33b4027ab",
+    "model": "gemini-3.5-flash-lite",
+    "recorded_at": "2026-11-30T17:39:08+00:00"
+  },
+  "cases": {
+    "oil_drivers": {
+      "tasks": [
+        {
+          "id": "price_drivers",
+          "description": "Identify the key market drivers and macroeconomic factors influencing current oil prices this month."
+        },
+        {
+          "id": "supply_risks",
+          "description": "Assess current global oil supply levels, OPEC+ production policies, and major geopolitical supply risks."
+        }
+      ]
+    },
+    "ai_buildout": {
+      "tasks": [
+        {
+          "id": "capex_supply_chain",
+          "description": "Analyze capital expenditures and supply chain impacts of major technology companies on AI infrastructure (data centers, semiconductors, energy)."
+        },
+        {
+          "id": "energy_grid_impact",
+          "description": "Examine the macroeconomic effects on energy markets, power grids, and utility demand driven by AI data center growth."
+        },
+        {
+          "id": "labor_realestate",
+          "description": "Evaluate labor market shifts, regional economic development, and commercial real estate trends resulting from AI infrastructure investments."
+        }
+      ]
+    },
+    "crypto_lending": {
+      "tasks": [
+        {
+          "id": "defi_lending_risks",
+          "description": "Analyze recent trends, collateral requirements, and liquidity risks in decentralized finance (DeFi) lending markets."
+        },
+        {
+          "id": "regulatory_systemic_risks",
+          "description": "Examine regulatory developments, compliance pressures, and systemic legal risks facing crypto lending platforms."
+        },
+        {
+          "id": "cefi_counterparty_risks",
+          "description": "Investigate counterparty credit risks, institutional lending practices, and balance sheet vulnerabilities in centralized crypto lenders."
+        }
+      ]
+    }
+  }
+}

@@ -2,17 +2,18 @@
 unsupported claim, using Phase 1's stubbed data - no Gemini calls, no live
 orchestration run required.
 
-No test framework is wired up yet (that's Phase 6's eval harness / CI), so
-this is a plain runnable script with assertions, consistent with the rest of
-the project at this stage.
+Collected by pytest (Phase 6), and still runnable on its own for the
+printed per-claim output.
 
-Run with: python tests/test_groundedness.py
+Run with: pytest tests/test_groundedness.py   (or: python tests/test_groundedness.py)
 """
 
 from __future__ import annotations
 
 import sys
 from pathlib import Path
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -21,7 +22,8 @@ from finagent.orchestration.context import AnalystOutput, Claim
 from finagent.verification.groundedness import verify
 
 
-def main() -> None:
+@pytest.mark.models
+def test_verifier_flags_unsupported_claims() -> None:
     snippets = stub_source.fetch("AI data center demand")
     snippet_by_id = {s.id: s for s in snippets}
 
@@ -70,4 +72,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    test_verifier_flags_unsupported_claims()

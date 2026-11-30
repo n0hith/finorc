@@ -1,0 +1,32 @@
+{
+  "_doc": "Research questions for the Planner eval. A plan 'covers' an expected topic if any sub-task description contains any of its keywords (case-insensitive substring, so 'regulat' matches 'regulation'/'regulatory'). Answerability is checked against corpus.json using the production rss_source.rank().",
+  "cases": [
+    {
+      "id": "oil_drivers",
+      "question": "What is driving oil prices this month, and what are the main supply risks?",
+      "expected_topics": [
+        {"name": "price_moves", "keywords": ["price", "brent", "wti"]},
+        {"name": "opec", "keywords": ["opec", "producer", "output", "production"]},
+        {"name": "supply_disruption", "keywords": ["hormuz", "shipping", "tanker", "geopolitic", "disruption"]}
+      ]
+    },
+    {
+      "id": "ai_buildout",
+      "question": "How is the AI infrastructure boom affecting the broader economy?",
+      "expected_topics": [
+        {"name": "data_centers", "keywords": ["data center", "data centre", "infrastructure", "capex", "capital expenditure"]},
+        {"name": "labor", "keywords": ["labor", "labour", "employment", "job", "workforce", "wage"]},
+        {"name": "chips", "keywords": ["chip", "semiconductor", "gpu", "nvidia", "hardware"]}
+      ]
+    },
+    {
+      "id": "crypto_lending",
+      "question": "What risks are emerging in crypto lending markets?",
+      "expected_topics": [
+        {"name": "token_prices", "keywords": ["price", "volatil", "token", "collateral"]},
+        {"name": "liquidity", "keywords": ["liquidity", "withdraw", "redemption", "insolven", "default"]},
+        {"name": "regulation", "keywords": ["regulat", "oversight", "policy", "legal"]}
+      ]
+    }
+  ]
+}

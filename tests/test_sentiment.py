@@ -2,10 +2,9 @@
 on clearly positive, negative, and neutral financial text - no Gemini calls,
 no RSS fetch required.
 
-Mirrors tests/test_groundedness.py's style: a plain runnable script with
-assertions (Phase 6's eval harness / CI will formalize this later).
+Collected by pytest (Phase 6), and still runnable on its own.
 
-Run with: python tests/test_sentiment.py
+Run with: pytest tests/test_sentiment.py   (or: python tests/test_sentiment.py)
 """
 
 from __future__ import annotations
@@ -13,12 +12,15 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from finagent.analysis import finbert
 
 
-def main() -> None:
+@pytest.mark.models
+def test_finbert_labels() -> None:
     cases = [
         ("Nvidia raised its revenue guidance, citing strong demand for AI chips.", "positive"),
         ("The company missed earnings estimates and cut its full-year outlook.", "negative"),
@@ -36,4 +38,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    test_finbert_labels()

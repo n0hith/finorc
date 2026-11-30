@@ -19,7 +19,7 @@ from typing import Any
 from google import genai
 from google.genai import errors, types
 
-from finagent.config import get_settings
+from finagent.config import GEMINI_MODEL, get_settings
 
 _MAX_RATE_LIMIT_RETRIES = 3
 
@@ -30,7 +30,7 @@ class BaseAgent:
     def __init__(self, client: genai.Client | None = None, model: str | None = None) -> None:
         settings = get_settings()
         self._client = client or genai.Client(api_key=settings.gemini_api_key)
-        self._model = model or settings.model
+        self._model = model or GEMINI_MODEL
 
     def _call_tool(
         self,

@@ -131,11 +131,24 @@ def fetch(query: str, limit: int = 3) -> list[DataSnippet]:
     Same keyword-overlap ranking as `stub_source.fetch` - see that module's
     docstring. Returns `[]` if every feed fails or nothing overlaps the query.
     """
-    query_terms = set(query.lower().split())
+    return rank(fetch_all(), query, limit)
+
+
+def fetch_all() -> list[DataSnippet]:
+    """Every snippet currently available across all feeds, unranked (used to freeze eval corpora)."""
     all_snippets: list[DataSnippet] = []
     for name, url in _FEEDS:
         all_snippets.extend(_fetch_one_feed(name, url))
+    return all_snippets
 
+
+def rank(all_snippets: list[DataSnippet], query: str, limit: int = 3) -> list[DataSnippet]:
+    """Dedupe and rank `all_snippets` against `query` by keyword overlap.
+
+    Pure function, split out from `fetch` so the Phase 6 eval harness can run
+    the exact production ranking over a frozen corpus instead of live feeds.
+    """
+    query_terms = set(query.lower().split())
     seen_ids: set[str] = set()
     deduped: list[DataSnippet] = []
     for snippet in all_snippets:

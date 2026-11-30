@@ -1,0 +1,365 @@
+{
+  "snapshot_date": "2026-11-30",
+  "snippets": [
+    {
+      "id": "108560715",
+      "source": "US Top News and Analysis",
+      "title": "Nvidia strengthens AI chip export controls as Jensen Huang heads to Congress",
+      "text": "Nvidia is expanding security safeguards for AI chips as scrutiny grows over Chinese access.",
+      "published_at": "2026-11-30",
+      "url": "https://www.cnbc.com/2026/11/30/nvidia-ai-chip-export-controls-jensen-huang.html",
+      "sentiment": {
+        "label": "positive",
+        "score": 0.9465782642364502
+      }
+    },
+    {
+      "id": "108560733",
+      "source": "US Top News and Analysis",
+      "title": "Saudi Energy Minister says OPEC is not breaking up after report Iraq is considering leaving",
+      "text": "There have been growing questions about OPEC's stability and cohesion after the United Arab Emirates, previously a core member, exited the group in May.",
+      "published_at": "2026-11-30",
+      "url": "https://www.cnbc.com/2026/11/30/opec-iraq-membership-saudi-energy-minister.html",
+      "sentiment": {
+        "label": "negative",
+        "score": 0.831858217716217
+      }
+    },
+    {
+      "id": "108560691",
+      "source": "US Top News and Analysis",
+      "title": "Anthropic delays next AI model pretraining until January, Amodei says in new safety post",
+      "text": "Anthropic CEO Dario Amodei published an essay outlining five principles that could serve as a basis for potential AI legislation.",
+      "published_at": "2026-11-30",
+      "url": "https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html",
+      "sentiment": {
+        "label": "neutral",
+        "score": 0.8825704455375671
+      }
+    },
+    {
+      "id": "108560612",
+      "source": "US Top News and Analysis",
+      "title": "Bill Ackman sees a ‘bull run’ to end 2026",
+      "text": "Here's why Pershing Square's Bill Ackman sees a strong finish to end the year",
+      "published_at": "2026-11-30",
+      "url": "https://www.cnbc.com/2026/11/30/bill-ackman-sees-a-bull-run-to-end-2026.html",
+      "sentiment": {
+        "label": "positive",
+        "score": 0.7055304050445557
+      }
+    },
+    {
+      "id": "108560446",
+      "source": "US Top News and Analysis",
+      "title": "Trump-backed World Liberty had a $105 million crypto pool that now leaves lenders with almost nothing",
+      "text": "Lenders had less than $10 available to withdraw from a $105 million USD1 pool after World Liberty Financial’s WLFI token tumbled more than 50%.",
+      "published_at": "2026-11-30",
+      "url": "https://www.cnbc.com/2026/11/30/world-liberty-crypto-pool-lender-withdrawal-crunch.html",
+      "sentiment": {
+        "label": "negative",
+        "score": 0.9515135288238525
+      }
+    },
+    {
+      "id": "108560305",
+      "source": "US Top News and Analysis",
+      "title": "Trump allies are battling over an ‘extinction-level event’ for U.S. hemp industry",
+      "text": "A $38.7 billion hemp industry faces extinction as marijuana and alcohol giants battle hemp businesses for influence in Trump's Washington.",
+      "published_at": "2026-11-30",
+      "url": "https://www.cnbc.com/2026/11/30/trump-hemp-ban-lobbying.html",
+      "sentiment": {
+        "label": "negative",
+        "score": 0.5339601039886475
+      }
+    },
+    {
+      "id": "108560529",
+      "source": "US Top News and Analysis",
+      "title": "Oil prices set for first monthly decline since June as rifts emerge at OPEC+ meeting",
+      "text": "Brent and WTI edged higher Monday but were on track to fall about 20% in November, ending a four-month run of monthly gains.",
+      "published_at": "2026-11-30",
+      "url": "https://www.cnbc.com/2026/11/30/oil-prices-brent-wti-opec-iran-war.html",
+      "sentiment": {
+        "label": "negative",
+        "score": 0.9719851613044739
+      }
+    },
+    {
+      "id": "108557684",
+      "source": "US Top News and Analysis",
+      "title": "Amazon unveils AI-powered word processor, spreadsheet apps to challenge Microsoft",
+      "text": "Amazon announces alternatives to Microsoft's Word, Excel and PowerPoint as Microsoft's Azure has gained ground on Amazon Web Services.",
+      "published_at": "2026-11-30",
+      "url": "https://www.cnbc.com/2026/11/30/aws-quick-docs-sheets-slides-microsoft.html",
+      "sentiment": {
+        "label": "positive",
+        "score": 0.5324084162712097
+      }
+    },
+    {
+      "id": "108560433",
+      "source": "US Top News and Analysis",
+      "title": "Sánchez's defeat puts Spain on course for a rightward shift — and a reset with Trump",
+      "text": "Spain’s election toppled Sánchez, a leading leftist and vocal Trump critic, drawing cheers from right-wing leaders including Trump.",
+      "published_at": "2026-11-30",
+      "url": "https://www.cnbc.com/2026/11/30/spain-election-feijoo-sanchez.html",
+      "sentiment": {
+        "label": "negative",
+        "score": 0.6300894618034363
+      }
+    },
+    {
+      "id": "108558466",
+      "source": "US Top News and Analysis",
+      "title": "Obamacare subsidies could return in 2027 as Democrats take Congress",
+      "text": "Democratic party leaders have signaled that they want to restore enhanced Obamacare subsidies. Experts said they might succeed.",
+      "published_at": "2026-11-30",
+      "url": "https://www.cnbc.com/2026/11/30/obamacare-aca-subsidies-democrats-trump-republicans-2027.html",
+      "sentiment": {
+        "label": "positive",
+        "score": 0.9117813110351562
+      }
+    },
+    {
+      "id": "108558842",
+      "source": "US Top News and Analysis",
+      "title": "Medicare open enrollment ends Dec. 7. What to check before choosing a 2027 plan",
+      "text": "Medicare open enrollment, which lasts through Dec. 7, allows beneficiaries to shop for new coverage for 2027.",
+      "published_at": "2026-11-30",
+      "url": "https://www.cnbc.com/2026/11/30/medicare-open-enrollment-2027-health-plans.html",
+      "sentiment": {
+        "label": "neutral",
+        "score": 0.9452645182609558
+      }
+    },
+    {
+      "id": "108560421",
+      "source": "US Top News and Analysis",
+      "title": "Third tanker hits naval mine in Strait of Hormuz, IRGC claims",
+      "text": "Iran's Revolutionary Guard said a third tanker struck a naval mine in the Strait of Hormuz, as shipping traffic remained below prewar levels.",
+      "published_at": "2026-11-30",
+      "url": "https://www.cnbc.com/2026/11/30/us-iran-war-trump-hormuz-tanker-mine-irgc.html",
+      "sentiment": {
+        "label": "negative",
+        "score": 0.9609379768371582
+      }
+    },
+    {
+      "id": "108560497",
+      "source": "US Top News and Analysis",
+      "title": "Nvidia-backed Sakana AI CEO says foundation models are among history’s fastest-depreciating assets",
+      "text": "Sakana AI CEO David Ha said foundation models depreciate rapidly and that AI advances could sharply reduce the cost of training large models.",
+      "published_at": "2026-11-30",
+      "url": "https://www.cnbc.com/2026/11/30/nvidia-sakana-ai-foundation-models-depreciate.html",
+      "sentiment": {
+        "label": "positive",
+        "score": 0.818843424320221
+      }
+    },
+    {
+      "id": "108560392",
+      "source": "US Top News and Analysis",
+      "title": "'Hunger Games' feasts at lackluster Thanksgiving box office",
+      "text": "The Thanksgiving holiday generated an estimated $217 million in ticket sales, one of the lowest hauls in modern cinematic history, according to Rentrak.",
+      "published_at": "2026-11-29",
+      "url": "https://www.cnbc.com/2026/11/29/hunger-games-thanksgiving-box-office-2026.html",
+      "sentiment": {
+        "label": "negative",
+        "score": 0.9716886878013611
+      }
+    },
+    {
+      "id": "108560751",
+      "source": "US Top News and Analysis",
+      "title": "Cramer likes this transport stock and sees knock-on benefits from Anthropic's comeback",
+      "text": "The Investing Club holds its \"Morning Meeting\" every weekday at 10:20 a.m. ET.",
+      "published_at": "2026-11-30",
+      "url": "https://www.cnbc.com/investingclub/2026/11/30/cramer-likes-this-transport-stock-and-sees-knock-on-benefits-from-anthropics-comeback.html",
+      "sentiment": {
+        "label": "neutral",
+        "score": 0.9401902556419373
+      }
+    },
+    {
+      "id": "108559351",
+      "source": "US Top News and Analysis",
+      "title": "The workplace benefits Gen Z values more than older generations—'Pretty soon, they're going to be the managers in the room'",
+      "text": "Gen Zers make up 24% of the workforce, and they want their employers to provide free food and flexible hours.",
+      "published_at": "2026-11-30",
+      "url": "https://www.cnbc.com/make-it/2026/11/30/gen-z-workplace-benefits-free-food-flexibility-mentorship.html",
+      "sentiment": {
+        "label": "neutral",
+        "score": 0.8633723855018616
+      }
+    },
+    {
+      "id": "108559956",
+      "source": "US Top News and Analysis",
+      "title": "Africa’s richest man is taking his mega-refinery public in a blockbuster IPO",
+      "text": "Dangote Refinery’s IPO could value the company at about $47 billion, in what is expected to be Africa’s biggest stock market listing.",
+      "published_at": "2026-11-28",
+      "url": "https://www.cnbc.com/2026/11/28/dangote-refinery-oil-ipo-nigeria-africa-energy.html",
+      "sentiment": {
+        "label": "neutral",
+        "score": 0.7678090333938599
+      }
+    },
+    {
+      "id": "108560501",
+      "source": "US Top News and Analysis",
+      "title": "'Big Modi fan': Trump praises Indian prime minister for economy after calling it ‘dead’ last year",
+      "text": "In July last year, Trump had called the Indian economy 'dead' in a post on Truth Social and lifted tariffs on Indian goods to 50%.",
+      "published_at": "2026-11-30",
+      "url": "https://www.cnbc.com/2026/11/30/trump-modi-india-growth-trade-deal.html",
+      "sentiment": {
+        "label": "neutral",
+        "score": 0.46109646558761597
+      }
+    },
+    {
+      "id": "108556726",
+      "source": "US Top News and Analysis",
+      "title": "AI data center boom strains construction labor across the U.S.",
+      "text": "CNBC traveled to Abilene, Texas to see how the AI data center construction boom is impacting the local economy in both positive and negative ways.",
+      "published_at": "2026-11-28",
+      "url": "https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html",
+      "sentiment": {
+        "label": "negative",
+        "score": 0.9513859748840332
+      }
+    },
+    {
+      "id": "108560393",
+      "source": "US Top News and Analysis",
+      "title": "Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction",
+      "text": "Elon Musk's SpaceX is demanding a Washington Post retraction over Iran's alleged use of Starlink against U.S. forces as scrutiny of its contracts mounts.",
+      "published_at": "2026-11-30",
+      "url": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
+      "sentiment": {
+        "label": "negative",
+        "score": 0.8910984992980957
+      }
+    },
+    {
+      "id": "https://www.investing.com/news/transcripts/charles-river-associates-at-ubs-tech-and-ai-conference-ai-boosts-its-model-93CH-5056487",
+      "source": "All News",
+      "title": "Charles River Associates at UBS tech and AI conference: ai boosts its model",
+      "text": "",
+      "published_at": "2026-11-30",
+      "url": "https://www.investing.com/news/transcripts/charles-river-associates-at-ubs-tech-and-ai-conference-ai-boosts-its-model-93CH-5056487",
+      "sentiment": {
+        "label": "positive",
+        "score": 0.9513891935348511
+      }
+    },
+    {
+      "id": "https://www.investing.com/news/transcripts/korn-ferry-at-ubs-tech-and-ai-conference-growth-ai-and-synergies-93CH-5056486",
+      "source": "All News",
+      "title": "Korn Ferry at UBS tech and AI conference: growth, AI and synergies",
+      "text": "",
+      "published_at": "2026-11-30",
+      "url": "https://www.investing.com/news/transcripts/korn-ferry-at-ubs-tech-and-ai-conference-growth-ai-and-synergies-93CH-5056486",
+      "sentiment": {
+        "label": "neutral",
+        "score": 0.9143385291099548
+      }
+    },
+    {
+      "id": "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-rise-on-global-rally-miners-lead-gains-5055108",
+      "source": "All News",
+      "title": "FTSE 100 today: Stocks flat as miners climb; index edges lower in November",
+      "text": "",
+      "published_at": "2026-11-30",
+      "url": "https://www.investing.com/news/stock-market-news/ftse-100-today-stocks-rise-on-global-rally-miners-lead-gains-5055108",
+      "sentiment": {
+        "label": "negative",
+        "score": 0.9711682796478271
+      }
+    },
+    {
+      "id": "https://www.investing.com/news/stock-market-news/meta-makes-it-easier-to-report-illegal-content-avoids-eu-tech-fine-5055357",
+      "source": "All News",
+      "title": "Meta makes it easier to report illegal content, avoids EU tech fine",
+      "text": "",
+      "published_at": "2026-11-30",
+      "url": "https://www.investing.com/news/stock-market-news/meta-makes-it-easier-to-report-illegal-content-avoids-eu-tech-fine-5055357",
+      "sentiment": {
+        "label": "neutral",
+        "score": 0.9108589291572571
+      }
+    },
+    {
+      "id": "https://www.investing.com/news/stock-market-news/louis-vuitton-ceo-pietro-beccari-to-step-down-lvmh-says-5056448",
+      "source": "All News",
+      "title": "Louis Vuitton CEO Pietro Beccari to step down, says LVMH",
+      "text": "",
+      "published_at": "2026-11-30",
+      "url": "https://www.investing.com/news/stock-market-news/louis-vuitton-ceo-pietro-beccari-to-step-down-lvmh-says-5056448",
+      "sentiment": {
+        "label": "negative",
+        "score": 0.6070858836174011
+      }
+    },
+    {
+      "id": "https://www.investing.com/news/transcripts/earnings-call-transcript-banco-macro-q3-2026-profit-drops-shares-rise-93CH-5056481",
+      "source": "All News",
+      "title": "Earnings call transcript: Banco Macro Q3 2026 profit drops, shares rise",
+      "text": "",
+      "published_at": "2026-11-30",
+      "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-banco-macro-q3-2026-profit-drops-shares-rise-93CH-5056481",
+      "sentiment": {
+        "label": "negative",
+        "score": 0.9609694480895996
+      }
+    },
+    {
+      "id": "https://www.investing.com/news/stock-market-news/uk-stocks-lower-at-close-of-trade-investingcom-united-kingdom-100-down-007-5056480",
+      "source": "All News",
+      "title": "U.K. stocks lower at close of trade; Investing.com United Kingdom 100 down 0.07%",
+      "text": "",
+      "published_at": "2026-11-30",
+      "url": "https://www.investing.com/news/stock-market-news/uk-stocks-lower-at-close-of-trade-investingcom-united-kingdom-100-down-007-5056480",
+      "sentiment": {
+        "label": "negative",
+        "score": 0.9629955291748047
+      }
+    },
+    {
+      "id": "https://www.investing.com/news/stock-market-news/spain-stocks-higher-at-close-of-trade-ibex-35-up-004-5056479",
+      "source": "All News",
+      "title": "Spain stocks higher at close of trade; IBEX 35 up 0.04%",
+      "text": "",
+      "published_at": "2026-11-30",
+      "url": "https://www.investing.com/news/stock-market-news/spain-stocks-higher-at-close-of-trade-ibex-35-up-004-5056479",
+      "sentiment": {
+        "label": "positive",
+        "score": 0.9318225979804993
+      }
+    },
+    {
+      "id": "https://www.investing.com/news/stock-market-news/portugal-stocks-higher-at-close-of-trade-psi-up-056-5056478",
+      "source": "All News",
+      "title": "Portugal stocks higher at close of trade; PSI up 0.56%",
+      "text": "",
+      "published_at": "2026-11-30",
+      "url": "https://www.investing.com/news/stock-market-news/portugal-stocks-higher-at-close-of-trade-psi-up-056-5056478",
+      "sentiment": {
+        "label": "positive",
+        "score": 0.941940426826477
+      }
+    },
+    {
+      "id": "https://www.investing.com/news/stock-market-news/netherlands-stocks-higher-at-close-of-trade-aex-up-017-5056477",
+      "source": "All News",
+      "title": "Netherlands stocks higher at close of trade; AEX up 0.17%",
+      "text": "",
+      "published_at": "2026-11-30",
+      "url": "https://www.investing.com/news/stock-market-news/netherlands-stocks-higher-at-close-of-trade-aex-up-017-5056477",
+      "sentiment": {
+        "label": "positive",
+        "score": 0.9388551712036133
+      }
+    }
+  ]
+}

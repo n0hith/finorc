@@ -9,14 +9,14 @@ by the data it retrieved.
 Orchestration between agents is hand-rolled (no LangGraph/CrewAI/AutoGen) so
 every part of the control flow is explicit and easy to reason about.
 
-## Status: Phase 5 complete
+## Status: Phase 6 complete (pending commit)
 
 Agent skeleton, hand-rolled orchestration loop, NLI-based groundedness
 verification between the Analyst and Critic, real financial news ingestion
 from RSS feeds, FinBERT sentiment scoring on that ingested news, and the
 FastAPI backend now streams every orchestration event live over SSE instead
-of blocking on one big JSON response. No eval harness or CI yet — that's
-Phase 6.
+of blocking on one big JSON response. Phase 6 adds a rule-based eval harness
+over frozen fixtures and a GitHub Actions CI that runs it without an API key.
 
 A FastAPI backend and static frontend were added ahead of Phase 7's "real"
 frontend so the pipeline could be demoed in a browser instead of a terminal.
@@ -68,9 +68,22 @@ finagent/
     static/index.html   Single-page vanilla HTML/JS frontend that consumes
                         the SSE stream and renders results once it ends.
   config.py           Env-based settings (API key, model, revision cap).
+  evals/
+    fixtures.py         Loads the frozen eval fixtures into pipeline types.
+    graders.py          Pure, rule-based graders (verifier, Critic, Planner).
+    recordings.py       Record/replay storage + prompt fingerprints for the
+                        LLM-backed evals.
 scripts/
   run_research.py     CLI entry point — runs one research question and
                        prints the full event trace + final answer.
+  run_evals.py        Grades everything and prints the eval report.
+  record_evals.py     Runs the real Critic/Planner on the fixtures (needs
+                       GEMINI_API_KEY) and commits their outputs.
+  snapshot_corpus.py  Freezes the live RSS feeds into the eval corpus.
+evals/
+  fixtures/           corpus.json (frozen RSS snapshot), claim_cases.json
+                       (hand-labeled claims), plan_cases.json.
+  recordings/         Committed Critic/Planner outputs that CI re-grades.
 ```
 
 ### Design decisions
@@ -112,8 +125,11 @@ against the Anthropic API; switched to Gemini because that's the API key
 available for this project. The provider is isolated entirely inside
 `agents/base.py::BaseAgent._call_tool` — swapping providers again means
 changing one file, not the three agent classes, since they only ever call
-`self._call_tool(...)` with a JSON Schema. Default model is
-`gemini-flash-lite-latest` (see "A note on free-tier quotas" below for why).
+`self._call_tool(...)` with a JSON Schema. The model is pinned to
+`gemini-3.5-flash-lite` by a single constant, `config.GEMINI_MODEL`. It's a
+fixed name rather than a `-latest` alias or an env override because the Phase
+6 eval recordings are only valid for the exact model that produced them (see
+"A note on free-tier quotas" below for why a Flash-Lite model).
 
 **Groundedness verification: a separate NLI step, not something inside the
 Critic.** `finagent/orchestration/loop.py` calls
@@ -290,12 +306,12 @@ tier is 20 requests/day, which a single 4-sub-task research run (~9 calls)
 burns through in two or three tries. `BaseAgent._generate_with_retry` retries
 on 429s using the server's suggested `retryDelay`, which smooths over the
 per-minute limit, but there's no working around an exhausted daily quota —
-retries just fail again until the next day. The default model is therefore
-`gemini-flash-lite-latest`, which sits in a separate daily-quota bucket and
-held up fine under testing. If you hit `429 RESOURCE_EXHAUSTED` mentioning
+retries just fail again until the next day. The pipeline therefore uses a
+Flash-Lite model (`gemini-3.5-flash-lite`, set in `config.GEMINI_MODEL`),
+which has its own daily-quota bucket. If you hit `429 RESOURCE_EXHAUSTED` mentioning
 `GenerateRequestsPerDayPerProjectPerModel-FreeTier`, that's this limit, not a
-bug — either wait for the daily reset or point `FINAGENT_MODEL` at a
-different model with its own quota.
+bug — either wait for the daily reset or change `config.GEMINI_MODEL` to a
+model with its own quota (then re-record the evals; CI will insist).
 
 ## Running it
 
@@ -307,48 +323,85 @@ With no argument it runs a default sample question. Output is the full event
 trace (one JSON block per event, to stdout) followed by a `FINAL RESULT`
 section with each sub-task's summary and cited claims.
 
-## Testing the groundedness verifier in isolation
+## Tests
 
 ```bash
-python tests/test_groundedness.py
+pip install -r requirements-dev.txt
+pytest -v
 ```
 
-Builds a synthetic `AnalystOutput` against Phase 1's stubbed snippets with
-one verbatim claim, one fabricated claim, and one uncited claim, and asserts
-the verifier accepts the first and flags the other two. No Gemini calls
-involved — this only exercises `finagent/verification/`. First run downloads
-the ~370MB NLI model from HuggingFace and caches it locally.
+This runs the unit tests (groundedness verifier, FinBERT, graders) and the
+Phase 6 eval gates. No Gemini calls are made. The first run downloads the
+NLI and FinBERT models from HuggingFace (~370MB for NLI) and caches them.
+`tests/test_groundedness.py` and `tests/test_sentiment.py` still run on
+their own with `python tests/<file>.py` if you want the printed per-case
+output.
 
-## Testing the sentiment classifier in isolation
+### Phase 6: eval harness + CI
 
 ```bash
-python tests/test_sentiment.py
+python scripts/run_evals.py -v      # full report, lists every individual miss
+python scripts/record_evals.py      # re-record Critic/Planner (needs GEMINI_API_KEY)
 ```
 
-Runs FinBERT on one clearly positive, one negative, and one neutral sentence
-and asserts each gets the expected label. No Gemini calls, no RSS fetch —
-only exercises `finagent/analysis/finbert.py`.
+**Grading is rule-based, not LLM-as-judge.** Every score traces back to a
+rule in `finagent/evals/graders.py`, and the same inputs always give the
+same number. An LLM grader could also score fuzzier qualities, but its own
+judgment would then need evaluating, and that's harder to defend than a
+confusion matrix.
 
-## Interface for Phase 6 (eval harness + CI)
+**Cases are frozen fixtures, and CI never touches the network or Gemini.**
+`evals/fixtures/corpus.json` is a real RSS snapshot taken by
+`scripts/snapshot_corpus.py`, sentiment scores included. The claim and plan
+cases point to snippets in it by id, so each claim case loads as a real
+`AnalystOutput` built from real `DataSnippet`s.
 
-Phase 6 needs a small, fixed benchmark set of research questions (with some
-notion of expected plan coverage / known-answerable sub-topics) to run the
-pipeline against repeatedly and score. Three things it can measure using
-pieces that already exist, without new instrumentation:
+**The Critic and Planner use record/replay.** Both are Gemini calls, and CI
+has no key. So `scripts/record_evals.py` runs them for real on a dev machine
+and commits their outputs to `evals/recordings/`, and CI re-grades those
+recordings with the same graders. Each recording stores a fingerprint of the
+agent's system prompt and output schema. If either changes,
+`tests/test_evals.py` fails with "re-record", so CI can't keep passing on
+outputs from a prompt that no longer exists. The model works the same way:
+each recording stores the model name, and replay fails with "re-record" if
+that no longer matches `config.GEMINI_MODEL`. One honest caveat: CI tests the
+graders and catches regressions in the recordings. It does not re-measure
+the live model on every push. That only happens when someone re-records.
 
-- **Groundedness verifier accuracy** — `finagent/verification/groundedness.py`
-  already returns a structured `GroundednessReport`; a benchmark with
-  hand-labeled entailed/unsupported claims can check it against known-good
-  verdicts directly (no Gemini call needed, same as `tests/test_groundedness.py`).
-- **Critic catch rate** — how often the Critic's `verdict` agrees with the
-  groundedness report's `flagged` claims, and how often it overrides a false
-  flag correctly (the `neutral`-but-actually-fine case documented above is a
-  real example worth building a fixture from).
-- **Plan quality** — whether `Planner`'s sub-tasks are each answerable from
-  what `rss_source.fetch()` can realistically return, which the "Analyst
-  reports no data" pattern already surfaces as a signal rather than something
-  to special-case.
+**What gets measured:**
 
-This is a real design question Phase 6 should start with (what counts as a
-benchmark "case," and whether grading is rule-based vs. another LLM call) —
-flagging it now rather than deciding silently when that phase starts.
+- **Verifier accuracy.** NLI runs live over 28 hand-labeled claims spread
+  across 5 cases. A "positive" is an unsupported claim. Claims are tagged
+  by kind (near-verbatim, paraphrase, heavy paraphrase, title-only,
+  contradiction, overreach, fabricated number, wrong citation, uncited) for
+  a per-kind breakdown.
+- **Critic quality.** Four numbers: verdict accuracy (`revise` exactly when
+  a case contains an unsupported claim), catch rate (unsupported claims the
+  Critic raised an issue on), false-alarm rate (supported claims it raised
+  anyway), and override rate (verifier false flags it correctly let
+  through). Issues are matched to claims by containment or a fuzzy match,
+  because the Critic doesn't always quote a claim exactly. A unit test
+  checks that the threshold never matches one fixture claim to another.
+- **Plan quality.** Topic coverage (every expected topic shows up in some
+  sub-task), structure (2–5 tasks, unique ids), and answerability (the
+  production `rss_source.rank()` returns, from the frozen corpus, at least
+  one snippet that shares a real content word with the sub-task).
+
+**Regression gates, not targets.** The floors in `tests/test_evals.py` sit
+just under the measured baseline. Raise them when the baseline improves.
+
+**Findings from the first run (2026-11-30):**
+
+- *Verifier: precision 83%, recall 100% (tp=10 fp=2 fn=0 tn=16).* Both
+  false positives are claims supported only by the snippet's **title**.
+  `groundedness.verify()` uses `snippet.text` as the NLI premise and never
+  sees the title, even though the Analyst gets both. The heavy-paraphrase
+  case passed, so the paraphrase problem noted in Phase 3 didn't appear on
+  this set. The title blind spot did.
+- *Ranking: `rss_source.rank()` counts stopwords and substrings.* "the"
+  counts as a match, and "ai" matches "said", so almost any query "finds"
+  snippets. Calling `rank()` alone would make answerability look perfect,
+  which is why the eval also requires a shared content word.
+- *Feeds: two of the four production feeds were dead at snapshot time*
+  (MarketWatch HTTP 400, Yahoo Finance HTTP 404). `rss_source` fails open as
+  designed, so a live run silently uses half its sources.

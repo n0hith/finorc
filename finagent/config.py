@@ -10,10 +10,19 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+"""The one Gemini model every agent calls.
+
+A pinned name, not a `-latest` alias and not an env override, because the eval
+recordings (evals/recordings/) are only valid for the exact model that made
+them. With an alias, Google could change the model underneath the recordings
+and nobody would notice. Change the model here, then re-run
+scripts/record_evals.py; CI fails with "re-record" until you do."""
+
+
 @dataclass(frozen=True)
 class Settings:
     gemini_api_key: str
-    model: str
     max_revisions: int
 
     @classmethod
@@ -25,7 +34,6 @@ class Settings:
             )
         return cls(
             gemini_api_key=api_key,
-            model=os.environ.get("FINAGENT_MODEL", "gemini-flash-lite-latest"),
             max_revisions=int(os.environ.get("FINAGENT_MAX_REVISIONS", "2")),
         )
 
