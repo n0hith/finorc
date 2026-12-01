@@ -192,3 +192,25 @@ def test_committed_demo_trace_matches_the_format() -> None:
     path = Path(__file__).resolve().parent.parent / "finagent" / "api" / "static" / "demo_trace.json"
     trace = Trace.model_validate_json(path.read_text(encoding="utf-8"))
     assert trace.tasks and all(t.claims for t in trace.tasks)
+
+
+# --- No-source explanation ---------------------------------------------------
+
+
+def test_task_without_sources_says_which_company_had_no_coverage() -> None:
+    ctx = _two_task_context()
+    ctx.question = "What is driving Tesla stock?"
+    ctx.analyst_outputs[-1].snippets_used = []
+    trace = _trace(ctx)
+    assert trace.companies == ["Tesla (TSLA)"]
+    assert trace.tasks[0].no_sources_reason is None
+    assert trace.tasks[1].sources == []
+    assert trace.tasks[1].no_sources_reason == "No recent articles mention Tesla (TSLA), so this sub-task has no sources."
+
+
+def test_task_without_sources_and_no_company_gets_generic_reason() -> None:
+    ctx = _two_task_context()
+    ctx.analyst_outputs[-1].snippets_used = []
+    trace = _trace(ctx)
+    assert trace.companies == []
+    assert "No recent articles matched" in trace.tasks[1].no_sources_reason

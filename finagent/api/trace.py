@@ -24,6 +24,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+from finagent.data.companies import find_companies
 from finagent.orchestration.loop import ResearchResult
 
 
@@ -73,6 +74,10 @@ class TaskTrace(BaseModel):
     summary: str
     claims: list[CheckedClaim]
     critic: CriticVerdict
+    no_sources_reason: str | None = None
+    """Set when the sub-task got no sources, saying why, so the page can state it
+    plainly instead of leaving an empty list. Defaults to None so traces saved
+    before this field existed still load."""
 
 
 class Trace(BaseModel):
@@ -81,6 +86,9 @@ class Trace(BaseModel):
     tasks: list[TaskTrace]
     overall_verdict: Literal["approved", "partially_approved"]
     """"approved" only if the Critic approved every sub-task."""
+    companies: list[str] = []
+    """Companies the question names (e.g. "Tesla (TSLA)"). Sources were limited
+    to articles mentioning them (see rss_source.rank)."""
 
 
 def build_trace(result: ResearchResult) -> Trace:
@@ -89,6 +97,12 @@ def build_trace(result: ResearchResult) -> Trace:
         raise ValueError("Cannot build a trace before the Planner has run")
     if len(context.groundedness_reports) != len(context.analyst_outputs):
         raise ValueError("Every analyst output needs a matching groundedness report")
+
+    companies = [c.label for c in find_companies(context.question)]
+    if companies:
+        no_sources_reason = f"No recent articles mention {' or '.join(companies)}, so this sub-task has no sources."
+    else:
+        no_sources_reason = "No recent articles matched this sub-task, so it has no sources."
 
     tasks: list[TaskTrace] = []
     for task in context.plan.tasks:
@@ -144,6 +158,7 @@ def build_trace(result: ResearchResult) -> Trace:
                     revisions=context.revision_counts.get(task.id, 0),
                     accepted_anyway=review.verdict == "revise",
                 ),
+                no_sources_reason=None if sources else no_sources_reason,
             )
         )
 
@@ -153,4 +168,5 @@ def build_trace(result: ResearchResult) -> Trace:
         plan=[PlanStep(id=t.id, description=t.description) for t in context.plan.tasks],
         tasks=tasks,
         overall_verdict="approved" if all_approved else "partially_approved",
+        companies=companies,
     )
