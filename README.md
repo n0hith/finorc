@@ -8,6 +8,10 @@ cites before the Critic reviews it.
 The orchestration is hand-rolled (no LangGraph, CrewAI or AutoGen), so every
 step of the control flow is explicit.
 
+![FinAgent reasoning trace: plan, sources per sub-task, and claims marked supported by the verifier](docs/screenshot.png)
+
+*Demo mode, replaying a real saved run (unedited).*
+
 ## How it works
 
 ```
@@ -59,9 +63,10 @@ finagent/
   verification/    NLI model + groundedness verifier
   analysis/        FinBERT sentiment
   evals/           Fixture loading, rule-based graders, record/replay
-  api/             FastAPI app (SSE streaming) + static frontend
+  api/             FastAPI app (SSE streaming), Trace format, static page
   config.py        Model name, API key, revision cap
-scripts/           run_research, run_evals, record_evals, snapshot_corpus
+scripts/           run_research, run_evals, record_evals, snapshot_corpus,
+                   save_demo_trace
 evals/             Frozen fixtures + committed Critic/Planner recordings
 tests/             pytest suite (runs in CI with no API key)
 ```
@@ -87,7 +92,16 @@ python scripts/run_research.py "Why are AI data center buildouts accelerating?" 
 uvicorn finagent.api.main:app --reload                                            # web UI: http://localhost:8000
 ```
 
-The web UI streams each pipeline event live over SSE.
+The page shows one run's reasoning trace: the plan, the sources each
+sub-task retrieved, the final note with every claim marked supported or
+flagged by the verifier (citations jump to their source), and the Critic's
+verdict. Progress events stream live over SSE, and the stream ends with one
+`trace` event holding the whole run (`finagent/api/trace.py`).
+
+**Demo mode** (the Demo button, or http://localhost:8000/?demo=1) replays
+`finagent/api/static/demo_trace.json` with no API key. That file is a real
+run saved unedited by `python scripts/save_demo_trace.py "<question>"`
+on 2026-12-01. In that run every claim happened to pass the verifier.
 
 ## Tests and evals
 
@@ -125,5 +139,11 @@ fails if quality regresses.
   so a perfect score here doesn't mean the verifier is solved.
 - General headline feeds often have nothing on narrow sub-tasks. When that
   happens, the Analyst reports that it has no data.
-- The frontend is a minimal stand-in. A reasoning-trace UI is next on the
-  roadmap.
+- The trace shows only each sub-task's final attempt. Earlier revisions
+  appear only as a count.
+
+## Next steps
+
+- **Merged final note.** The final answer is currently the sub-task notes
+  in plan order. A synthesis step would merge them into one note, which needs
+  its own Gemini call and eval recording.
