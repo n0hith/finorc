@@ -80,7 +80,20 @@
     display: flex; gap: 0.6rem; align-items: baseline; padding: 0.45rem 0.5rem;
     border-radius: 6px; font-size: 0.86rem; transition: background 0.3s;
   }
-  ol.sources li.uncited { opacity: 0.55; }
+  ol.sources li.uncited { opacity: 0.6; }
+  details.unused { margin-top: 0.3rem; }
+  details.unused summary {
+    cursor: pointer; color: var(--muted); font-size: 0.8rem; padding: 0.3rem 0.5rem;
+    list-style: none; user-select: none;
+  }
+  details.unused summary::-webkit-details-marker { display: none; }
+  details.unused summary:hover { color: var(--text); }
+  .notice {
+    font-size: 0.86rem; color: var(--warn); background: rgba(242,169,59,0.08);
+    border: 1px solid rgba(242,169,59,0.25); border-radius: 8px; padding: 0.55rem 0.8rem;
+    margin: 0 0 0.6rem;
+  }
+  .focus-note { font-size: 0.8rem; color: var(--muted); margin: 0.7rem 0 0; }
   ol.sources li.highlight { background: rgba(91,140,255,0.18); }
   ol.sources .num { color: var(--accent); font-weight: 700; min-width: 1.6rem; }
   ol.sources a { color: var(--text); text-decoration: none; }
@@ -272,21 +285,28 @@ async function render(trace, { staged, demo = false }) {
       <p class="question">${esc(trace.question)}</p>
       <ol class="plan">${trace.plan.map(p =>
         `<li>${esc(p.description)}<span class="tid">${esc(p.id)}</span></li>`).join('')}</ol>
+      ${trace.companies?.length
+        ? `<p class="focus-note">Sources limited to articles that mention ${esc(trace.companies.join(' or '))}.</p>` : ''}
     </div>`);
   await pause();
 
-  appendStep(2, 'Sources per sub-task', trace.tasks.map((t, ti) => `
+  appendStep(2, 'Sources per sub-task', trace.tasks.map((t, ti) => {
+    // Numbers stay those of the full list, so [n] in the note always matches.
+    const items = t.sources.map((s, si) => ({ s, html: sourceHtml(s, ti, si + 1) }));
+    const cited = items.filter(i => i.s.cited).map(i => i.html).join('');
+    const unused = items.filter(i => !i.s.cited);
+    return `
     <div class="card">
       <h3>${esc(t.description)}<span class="tid">${esc(t.id)}</span></h3>
-      <ol class="sources">${t.sources.map((s, si) => `
-        <li id="src-${ti}-${si + 1}" class="${s.cited ? '' : 'uncited'}">
-          <span class="num">[${si + 1}]</span>
-          <span>${safeUrl(s.url) ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}
-            ${s.sentiment ? `<span class="tag ${s.sentiment}" title="FinBERT tone of the article">${s.sentiment}</span>` : ''}
-            ${s.cited ? '' : '<span class="tag neutral">not cited</span>'}</span>
-          <span class="meta">${esc(s.outlet)} · ${esc(formatDate(s.published_at))}</span>
-        </li>`).join('')}</ol>
-    </div>`).join(''));
+      ${t.sources.length ? '' : `<p class="notice">${esc(t.no_sources_reason || 'No sources were found for this sub-task.')}</p>`}
+      ${cited ? `<ol class="sources">${cited}</ol>` : ''}
+      ${unused.length ? `
+        <details class="unused" data-count="${unused.length}">
+          <summary>${unusedLabel(unused.length, false)}</summary>
+          <ol class="sources">${unused.map(i => i.html).join('')}</ol>
+        </details>` : ''}
+    </div>`;
+  }).join(''));
   await pause();
 
   const noteSection = appendStep(3, 'Final note (claims checked by the NLI verifier)', '');
@@ -294,6 +314,7 @@ async function render(trace, { staged, demo = false }) {
     noteSection.insertAdjacentHTML('beforeend', `
       <div class="card">
         <h3>${esc(t.description)}<span class="tid">${esc(t.id)}</span></h3>
+        ${t.sources.length ? '' : `<p class="notice">${esc(t.no_sources_reason || 'No sources were found for this sub-task.')}</p>`}
         <p class="summary">${esc(t.summary)}</p>
         <ul class="claims">${t.claims.map(c => claimHtml(c, ti, numbering[ti])).join('')}</ul>
       </div>`);
@@ -321,6 +342,23 @@ async function render(trace, { staged, demo = false }) {
         ? 'Critic approved every sub-task'
         : 'Some sub-tasks were accepted without Critic approval'}
     </div>`);
+}
+
+function sourceHtml(s, ti, n) {
+  const title = safeUrl(s.url)
+    ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`
+    : esc(s.title);
+  return `
+    <li id="src-${ti}-${n}" class="${s.cited ? '' : 'uncited'}">
+      <span class="num">[${n}]</span>
+      <span>${title}
+        ${s.sentiment ? `<span class="tag ${s.sentiment}" title="FinBERT tone of the article">${s.sentiment}</span>` : ''}</span>
+      <span class="meta">${esc(s.outlet)} · ${esc(formatDate(s.published_at))}</span>
+    </li>`;
+}
+
+function unusedLabel(count, open) {
+  return `${open ? 'Hide' : 'Show'} ${count} unused source${count === 1 ? '' : 's'}`;
 }
 
 function claimHtml(c, ti, numbers) {
@@ -354,10 +392,20 @@ traceEl.addEventListener('click', e => {
   e.preventDefault();
   const target = document.getElementById(link.dataset.target);
   if (!target) return;
+  // Citations normally point at cited (always visible) sources; open the
+  // unused-sources toggle anyway if the target is inside it.
+  const folded = target.closest('details.unused');
+  if (folded && !folded.open) folded.open = true;
   target.scrollIntoView({ behavior: 'smooth', block: 'center' });
   target.classList.add('highlight');
   setTimeout(() => target.classList.remove('highlight'), 1800);
 });
+
+// Keep the toggle's label in step with its state.
+traceEl.addEventListener('toggle', e => {
+  const d = e.target;
+  if (d.matches?.('details.unused')) d.querySelector('summary').textContent = unusedLabel(+d.dataset.count, d.open);
+}, true);
 
 function formatDate(s) {
   const d = new Date(s);
