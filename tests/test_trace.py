@@ -139,3 +139,47 @@ def test_misordered_verification_is_rejected() -> None:
     ctx.groundedness_reports[0].claim_verifications.reverse()
     with pytest.raises(ValueError, match="out of order"):
         _trace(ctx)
+
+
+# --- The SSE endpoint ------------------------------------------------------
+
+
+def _stream(monkeypatch: pytest.MonkeyPatch, fake_run) -> list[dict]:
+    """POSTs to /api/research with the agents and pipeline stubbed out; returns the parsed events."""
+    import json
+    from types import SimpleNamespace
+
+    from fastapi.testclient import TestClient
+
+    from finagent.api import main
+
+    monkeypatch.setattr(main, "get_settings", lambda: SimpleNamespace(max_revisions=1))
+    for name in ("Planner", "Analyst", "Critic"):
+        monkeypatch.setattr(main, name, lambda **_: None)
+    monkeypatch.setattr(main, "run_research", fake_run)
+
+    response = TestClient(main.app).post("/api/research", json={"question": "Why?"})
+    assert response.status_code == 200
+    return [json.loads(line[len("data: "):]) for line in response.text.split("\n\n") if line.startswith("data: ")]
+
+
+def test_stream_ends_with_a_valid_trace_event(monkeypatch: pytest.MonkeyPatch) -> None:
+    from finagent.orchestration.events import EventEmitter
+
+    def fake_run(question, *, event_sink, **_):
+        EventEmitter(sink=event_sink).emit("research_started", question=question)
+        return ResearchResult(context=_two_task_context(), final_outputs=[])
+
+    events = _stream(monkeypatch, fake_run)
+    assert [e["type"] for e in events] == ["research_started", "trace"]
+    trace = Trace.model_validate(events[-1]["data"])
+    assert trace == _trace(_two_task_context())
+
+
+def test_pipeline_failure_streams_research_error_and_no_trace(monkeypatch: pytest.MonkeyPatch) -> None:
+    def fake_run(question, **_):
+        raise RuntimeError("feed down")
+
+    events = _stream(monkeypatch, fake_run)
+    assert [e["type"] for e in events] == ["research_error"]
+    assert events[0]["data"]["message"] == "feed down"

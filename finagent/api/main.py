@@ -13,6 +13,10 @@ and iterates it in a thread pool automatically, so the server's event loop is
 never blocked waiting on the pipeline. This keeps `orchestration/loop.py`
 exactly as it was for Phase 1-4 (still a plain callback-based `event_sink`)
 rather than rewriting it as async.
+
+Once the run finishes, one last `trace` event carries the full `Trace`
+(see trace.py). The earlier events drive the page's live status line; the
+trace is what the page actually renders.
 """
 
 from __future__ import annotations
@@ -31,6 +35,7 @@ from pydantic import BaseModel
 from finagent.agents.analyst import Analyst
 from finagent.agents.critic import Critic
 from finagent.agents.planner import Planner
+from finagent.api.trace import build_trace
 from finagent.config import get_settings
 from finagent.data import rss_source
 from finagent.orchestration.events import Event
@@ -58,7 +63,7 @@ def _run_pipeline(question: str, events_queue: "queue.Queue[Event | object]") ->
     """Runs the full pipeline on a background thread, pushing each event onto the queue."""
     try:
         settings = get_settings()
-        run_research(
+        result = run_research(
             question,
             planner=Planner(),
             analyst=Analyst(fetch=rss_source.fetch),
@@ -66,6 +71,8 @@ def _run_pipeline(question: str, events_queue: "queue.Queue[Event | object]") ->
             max_revisions=settings.max_revisions,
             event_sink=events_queue.put,
         )
+        trace = build_trace(result)
+        events_queue.put(Event(type="trace", data=trace.model_dump(), timestamp=time.time()))
     except Exception as exc:
         events_queue.put(Event(type="research_error", data={"message": str(exc)}, timestamp=time.time()))
     finally:

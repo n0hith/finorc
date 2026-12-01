@@ -25,10 +25,12 @@ EventType = Literal[
     "revision_requested",
     "research_completed",
     "research_error",
+    "trace",
 ]
-"""research_error is emitted only by the SSE transport (finagent/api/main.py)
-when the pipeline raises - run_research() itself never emits it, since a
-synchronous caller (the CLI) just lets the exception propagate normally."""
+"""research_error and trace are emitted only by the SSE transport
+(finagent/api/main.py): research_error when the pipeline raises (a
+synchronous caller like the CLI just lets the exception propagate), and
+trace once at the end, carrying the full Trace built from the finished run."""
 
 
 @dataclass
