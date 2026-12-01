@@ -135,16 +135,15 @@ fails if quality regresses.
 
 - Ranking (`rss_source.rank()`) counts shared whole words, ignoring
   stopwords. It isn't semantic search, so a synonym ("chipmaker" vs
-  "semiconductor") won't match. A question that names a company only
-  gets articles mentioning it, but only for companies in the
-  `data/companies.py` table.
+  "semiconductor") won't match.
+- Company focus only covers the 26 companies in `finagent/data/companies.py`,
+  and questions about any other company fall back to plain word matching.
 - The NLI model can miss heavily paraphrased claims. The eval set is small,
   so a perfect score here doesn't mean the verifier is solved.
 - General headline feeds often have nothing on narrow sub-tasks. When that
   happens, the Analyst reports that it has no data.
-- The Critic can approve a sub-task even when the verifier flagged one of its
-  claims as a contradiction (seen in a live Tesla run on 2026-12-01), so a
-  flag is shown to the reader but doesn't force a revision.
+- The Critic can approve a sub-task even when the verifier flags one of its
+  claims as a contradiction.
 - The trace shows only each sub-task's final attempt. Earlier revisions
   appear only as a count.
 
