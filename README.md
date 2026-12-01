@@ -142,6 +142,9 @@ fails if quality regresses.
   so a perfect score here doesn't mean the verifier is solved.
 - General headline feeds often have nothing on narrow sub-tasks. When that
   happens, the Analyst reports that it has no data.
+- The Critic can approve a sub-task even when the verifier flagged one of its
+  claims as a contradiction (seen in a live Tesla run on 2026-12-01), so a
+  flag is shown to the reader but doesn't force a revision.
 - The trace shows only each sub-task's final attempt. Earlier revisions
   appear only as a count.
 
