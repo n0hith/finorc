@@ -183,3 +183,12 @@ def test_pipeline_failure_streams_research_error_and_no_trace(monkeypatch: pytes
     events = _stream(monkeypatch, fake_run)
     assert [e["type"] for e in events] == ["research_error"]
     assert events[0]["data"]["message"] == "feed down"
+
+
+def test_committed_demo_trace_matches_the_format() -> None:
+    """The page's demo mode loads this file; it must stay a valid Trace."""
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parent.parent / "finagent" / "api" / "static" / "demo_trace.json"
+    trace = Trace.model_validate_json(path.read_text(encoding="utf-8"))
+    assert trace.tasks and all(t.claims for t in trace.tasks)
