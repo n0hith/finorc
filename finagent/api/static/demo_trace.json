@@ -2,28 +2,93 @@
   "question": "Why has Nvidia stock moved recently, and what are the main risks?",
   "plan": [
     {
-      "id": "stock_drivers",
-      "description": "Analyze recent stock price drivers, earnings reports, and business catalysts for Nvidia stock movements."
+      "id": "stock_movement_drivers",
+      "description": "Analyze Nvidia's recent stock price movements, catalysts, earnings reports, and macroeconomic factors driving performance."
     },
     {
       "id": "main_risks",
-      "description": "Identify and evaluate the primary macroeconomic, competitive, regulatory, and operational risks facing Nvidia."
+      "description": "Identify and evaluate the main risks facing Nvidia's business, including supply chain constraints, geopolitical tensions, competition, and valuation concerns."
     }
   ],
   "tasks": [
     {
-      "id": "stock_drivers",
-      "description": "Analyze recent stock price drivers, earnings reports, and business catalysts for Nvidia stock movements.",
+      "id": "stock_movement_drivers",
+      "description": "Analyze Nvidia's recent stock price movements, catalysts, earnings reports, and macroeconomic factors driving performance.",
       "sources": [
         {
-          "id": "39e8a8f1-8c26-3227-86ea-fcf486fc97ac",
+          "id": "WP-MKTW-0005374849",
+          "outlet": "MarketWatch.com - Top Stories",
+          "title": "One bank’s ‘outrageous’ 2027 bets include a Trump resignation, the S&P 500 falling into a bear market and a ban on human driving",
+          "url": "https://www.marketwatch.com/story/one-banks-outrageous-2027-bets-include-a-trump-resignation-the-s-p-500-falling-into-a-bear-market-and-a-ban-on-human-driving-0d8f4687?mod=mw_rss_topstories",
+          "published_at": "2026-12-01",
+          "sentiment": "negative",
+          "cited": true
+        },
+        {
+          "id": "6bc6d2c2-e4de-3243-a633-bc1f5a25d8e9",
           "outlet": "Yahoo! Finance: ^GSPC News",
-          "title": "US Stock Futures Advance Ahead of Nvidia CEO’s Meetings With Lawmakers, Manufacturing Data and Marvell Earnings: Dow Jones, S&P, Nasdaq, Wall Street",
-          "url": "https://investorshub.advfn.com/market-news/article/40944/us-stock-futures-advance-ahead-of-nvidia-ceos-meetings-with-lawmakers-manufacturing-data-and-marvell-earnings-dow-jones-sp-nasdaq-wall-street?.tsrc=rss",
+          "title": "Premarket movers: Nvidia, AMD, Broadcom rise; Rubrik plunges 20%",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/premarket-movers-nvidia-amd-broadcom-123756793.html?.tsrc=rss",
           "published_at": "2026-12-01",
           "sentiment": "positive",
           "cited": true
         },
+        {
+          "id": "3d84e6db-abde-3ee1-99c5-1637b3f1430f",
+          "outlet": "Yahoo! Finance: ^GSPC News",
+          "title": "Stocks Rise Pre-Bell as Traders Await Nvidia CEO Jensen Huang's Congressional Testimony",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/stocks-rise-pre-bell-traders-125413271.html?.tsrc=rss",
+          "published_at": "2026-12-01",
+          "sentiment": "positive",
+          "cited": true
+        }
+      ],
+      "summary": "Nvidia shares rose in premarket trading alongside broader technology and semiconductor stocks as investors awaited CEO Jensen Huang's upcoming congressional testimony on Capitol Hill. Meanwhile, Saxo Bank published a speculative 2027 prediction forecasting a potential 65% plunge in Nvidia's stock.",
+      "claims": [
+        {
+          "text": "Saxo Bank's outrageous 2027 predictions include Nvidia plunging 65%.",
+          "citations": [
+            "WP-MKTW-0005374849"
+          ],
+          "status": "supported",
+          "nli_verdict": "entailment",
+          "nli_score": 0.990234375,
+          "best_source_id": "WP-MKTW-0005374849"
+        },
+        {
+          "text": "Nvidia shares rose in premarket trading alongside other chipmakers like AMD and Broadcom as investors anticipated CEO Jensen Huang's appearance before lawmakers on Capitol Hill.",
+          "citations": [
+            "6bc6d2c2-e4de-3243-a633-bc1f5a25d8e9"
+          ],
+          "status": "supported",
+          "nli_verdict": "entailment",
+          "nli_score": 0.99853515625,
+          "best_source_id": "6bc6d2c2-e4de-3243-a633-bc1f5a25d8e9"
+        },
+        {
+          "text": "U.S. stock futures trended higher as traders awaited Nvidia CEO Jensen Huang's congressional testimony.",
+          "citations": [
+            "3d84e6db-abde-3ee1-99c5-1637b3f1430f"
+          ],
+          "status": "supported",
+          "nli_verdict": "entailment",
+          "nli_score": 0.99560546875,
+          "best_source_id": "3d84e6db-abde-3ee1-99c5-1637b3f1430f"
+        }
+      ],
+      "critic": {
+        "verdict": "approved",
+        "issues": [],
+        "notes": "All claims are fully grounded in the source snippets and accurately reflect the provided text.",
+        "revisions": 0,
+        "accepted_anyway": false
+      },
+      "no_sources_reason": null
+    },
+    {
+      "id": "main_risks",
+      "description": "Identify and evaluate the main risks facing Nvidia's business, including supply chain constraints, geopolitical tensions, competition, and valuation concerns.",
+      "sources": [
         {
           "id": "108561036",
           "outlet": "US Top News and Analysis",
@@ -34,109 +99,69 @@
           "cited": true
         },
         {
-          "id": "108560894",
+          "id": "108561127",
           "outlet": "US Top News and Analysis",
-          "title": "Jensen Huang faces a tightrope walk before Congress amid spy scandal",
-          "url": "https://www.cnbc.com/2026/12/01/jensen-huang-congress-nvidia-china.html",
+          "title": "Nvidia announces Nemotron 4 with open model champion Huang back at the helm",
+          "url": "https://www.cnbc.com/2026/12/01/nvidia-nemotron-4-open-models.html",
+          "published_at": "2026-12-01",
+          "sentiment": "positive",
+          "cited": false
+        },
+        {
+          "id": "WP-MKTW-0005373832",
+          "outlet": "MarketWatch.com - Top Stories",
+          "title": "Nvidia is coming up on a key financial filing deadline that investors are watching closely",
+          "url": "https://www.marketwatch.com/story/nvidia-is-coming-up-on-a-key-financial-filing-deadline-that-investors-are-watching-closely-48cb3171?mod=mw_rss_topstories",
           "published_at": "2026-12-01",
           "sentiment": "negative",
           "cited": true
         }
       ],
-      "summary": "Nvidia stock movements and market focus were driven by impending meetings and testimony between CEO Jensen Huang and US lawmakers, amidst regulatory concerns regarding AI chip diversion to China and national security scrutiny.",
+      "summary": "Nvidia faces geopolitical and regulatory scrutiny regarding potential AI chip diversion to China under new rules, alongside financial reporting uncertainty surrounding its upcoming December 4 10-Q filing deadline.",
       "claims": [
         {
-          "text": "US stock futures advanced as investors awaited meetings between Nvidia CEO Jensen Huang and US lawmakers.",
-          "citations": [
-            "39e8a8f1-8c26-3227-86ea-fcf486fc97ac"
-          ],
-          "status": "supported",
-          "nli_verdict": "entailment",
-          "nli_score": 0.99853515625,
-          "best_source_id": "39e8a8f1-8c26-3227-86ea-fcf486fc97ac"
-        },
-        {
-          "text": "Jensen Huang was scheduled for congressional testimony amid concerns regarding U.S. AI chip diversion to China.",
+          "text": "New Chinese rules have prompted a U.S. warning regarding heightened risks for businesses.",
           "citations": [
             "108561036"
           ],
           "status": "supported",
           "nli_verdict": "entailment",
-          "nli_score": 0.69775390625,
+          "nli_score": 0.998046875,
           "best_source_id": "108561036"
         },
         {
-          "text": "Jensen Huang faced scrutiny from lawmakers concerned that an affair he had may have jeopardized U.S. national security and artificial intelligence dominance.",
+          "text": "Nvidia CEO Jensen Huang's recent turmoil has raised concerns about the diversion of U.S. AI chips to China.",
           "citations": [
-            "108560894"
-          ],
-          "status": "supported",
-          "nli_verdict": "entailment",
-          "nli_score": 0.99609375,
-          "best_source_id": "108560894"
-        }
-      ],
-      "critic": {
-        "verdict": "approved",
-        "issues": [],
-        "notes": "All claims are fully grounded in the provided source snippets, accurately reflecting the events, regulatory concerns, and legislative scrutiny surrounding Nvidia and its CEO.",
-        "revisions": 0,
-        "accepted_anyway": false
-      }
-    },
-    {
-      "id": "main_risks",
-      "description": "Identify and evaluate the primary macroeconomic, competitive, regulatory, and operational risks facing Nvidia.",
-      "sources": [
-        {
-          "id": "108561181",
-          "outlet": "US Top News and Analysis",
-          "title": "Anthropic says cryptography standards are vulnerable, but it poses no immediate threat",
-          "url": "https://www.cnbc.com/2026/12/01/anthropic-ai-math-security-shortcut.html",
-          "published_at": "2026-12-01",
-          "sentiment": "negative",
-          "cited": false
-        },
-        {
-          "id": "108560894",
-          "outlet": "US Top News and Analysis",
-          "title": "Jensen Huang faces a tightrope walk before Congress amid spy scandal",
-          "url": "https://www.cnbc.com/2026/12/01/jensen-huang-congress-nvidia-china.html",
-          "published_at": "2026-12-01",
-          "sentiment": "negative",
-          "cited": true
-        },
-        {
-          "id": "108561262",
-          "outlet": "US Top News and Analysis",
-          "title": "Jaguar owner Tata Sons' board backs IPO plan, setting up clash with majority shareholder",
-          "url": "https://www.cnbc.com/2026/12/01/tata-boardroom-fight-india-apple.html",
-          "published_at": "2026-12-01",
-          "sentiment": "neutral",
-          "cited": false
-        }
-      ],
-      "summary": "Based on the provided snippets, Nvidia faces a regulatory and political risk where CEO Jensen Huang had to face Congress amid concerns that an affair he had might have jeopardized U.S. national security and artificial intelligence dominance.",
-      "claims": [
-        {
-          "text": "Nvidia CEO Jensen Huang faced scrutiny from lawmakers before Congress regarding a spy scandal involving an affair that lawmakers worry may have jeopardized U.S. national security and artificial intelligence dominance.",
-          "citations": [
-            "108560894"
+            "108561036"
           ],
           "status": "supported",
           "nli_verdict": "entailment",
           "nli_score": 0.99365234375,
-          "best_source_id": "108560894"
+          "best_source_id": "108561036"
+        },
+        {
+          "text": "Nvidia faces an upcoming financial filing deadline of December 4 for its 10-Q filing, with failure to submit potentially fueling investor uncertainty.",
+          "citations": [
+            "WP-MKTW-0005373832"
+          ],
+          "status": "supported",
+          "nli_verdict": "entailment",
+          "nli_score": 0.998046875,
+          "best_source_id": "WP-MKTW-0005373832"
         }
       ],
       "critic": {
         "verdict": "approved",
         "issues": [],
-        "notes": "The analyst's summary and claim accurately reflect the provided source snippet [108560894] regarding the regulatory and political risks related to the CEO. While the snippet pool is quite sparse for a full macro/competitive/regulatory/operational risk assessment, the analyst correctly adhered only to the provided text.",
+        "notes": "The analyst's summary accurately reflects the provided source texts without overreaching or introducing unsupported facts. All claims are fully grounded in the respective citations.",
         "revisions": 0,
         "accepted_anyway": false
-      }
+      },
+      "no_sources_reason": null
     }
   ],
-  "overall_verdict": "approved"
+  "overall_verdict": "approved",
+  "companies": [
+    "Nvidia (NVDA)"
+  ]
 }
