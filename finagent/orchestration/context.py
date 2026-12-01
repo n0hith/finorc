@@ -12,7 +12,10 @@ side channel for observability, not the mechanism agents use to see state.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
+
+if TYPE_CHECKING:
+    from finagent.verification.groundedness import GroundednessReport
 
 
 @dataclass
@@ -102,6 +105,8 @@ class ResearchContext:
     question: str
     plan: Plan | None = None
     analyst_outputs: list[AnalystOutput] = field(default_factory=list)
+    groundedness_reports: list["GroundednessReport"] = field(default_factory=list)
+    """Parallel to analyst_outputs: groundedness_reports[i] checks analyst_outputs[i]."""
     critic_reviews: list[CriticReview] = field(default_factory=list)
     revision_counts: dict[str, int] = field(default_factory=dict)
     """task_id -> number of revisions requested so far."""

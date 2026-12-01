@@ -62,6 +62,7 @@ def run_research(
             )
 
             groundedness = verify_groundedness(output)
+            context.groundedness_reports.append(groundedness)
             events.emit(
                 "verification_done",
                 task_id=task.id,
