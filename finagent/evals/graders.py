@@ -192,10 +192,12 @@ def is_answerable(task_description: str, corpus: list[DataSnippet] | tuple[DataS
     """Would the Analyst get at least one genuinely relevant snippet for this sub-task?
 
     This runs the production `rank()` over the frozen corpus. A result only
-    counts if it shares a whole content word with the task. On its own,
-    `rank()` would call almost every task answerable, because its keyword
-    overlap counts stopwords and substrings ("ai" matches "said"). That
-    weakness is real and recorded in the README instead of being hidden here.
+    counts if it shares a whole content word with the task, judged by this
+    module's own word filter rather than rank()'s. Until 2026-12-01 rank()
+    matched stopwords and substrings ("ai" in "said") and called almost every
+    task answerable, so this check had to be stricter. rank() now matches
+    whole content words too, but the filter stays separate so the grade
+    can't agree with the ranking just by construction.
     """
     terms = _content_terms(task_description)
     for snippet in rank(list(corpus), task_description, limit=3):

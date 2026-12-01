@@ -33,7 +33,7 @@ def main() -> None:
     settings = get_settings()
 
     planner = Planner()
-    analyst = Analyst(fetch=rss_source.fetch)
+    analyst = Analyst(fetch=rss_source.fetcher_for(question))
     critic = Critic()
 
     result = run_research(

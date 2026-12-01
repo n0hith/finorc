@@ -59,7 +59,7 @@ implements it.
 finagent/
   agents/          Planner, Analyst, Critic (one Gemini call each)
   orchestration/   Shared context, event schema, the loop
-  data/            RSS ingestion + keyword ranking (stub source for tests)
+  data/            RSS ingestion, ranking, company table (stub source for tests)
   verification/    NLI model + groundedness verifier
   analysis/        FinBERT sentiment
   evals/           Fixture loading, rule-based graders, record/replay
@@ -126,15 +126,18 @@ Current results (28 labeled claims, 5 cases, 3 planning questions):
 |---|---|
 | Verifier | 100% precision, 100% recall (precision was 83% before it checked snippet titles) |
 | Critic | 5/5 correct verdicts, 10/10 unsupported claims caught, 0/18 false alarms |
-| Planner | 9/9 expected topics covered, 5/8 sub-tasks answerable from the corpus |
+| Planner | 9/9 expected topics covered, 7/8 sub-tasks answerable from the corpus (5/8 before ranking matched whole content words) |
 
 The pass marks in `tests/test_evals.py` sit just under these numbers, so CI
 fails if quality regresses.
 
 ## Known limitations
 
-- Keyword ranking (`rss_source.rank()`) counts stopwords and partial words,
-  so relevance is crude.
+- Ranking (`rss_source.rank()`) counts shared whole words, ignoring
+  stopwords. It isn't semantic search, so a synonym ("chipmaker" vs
+  "semiconductor") won't match. A question that names a company only
+  gets articles mentioning it, but only for companies in the
+  `data/companies.py` table.
 - The NLI model can miss heavily paraphrased claims. The eval set is small,
   so a perfect score here doesn't mean the verifier is solved.
 - General headline feeds often have nothing on narrow sub-tasks. When that

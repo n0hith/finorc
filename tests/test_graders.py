@@ -99,7 +99,7 @@ def test_plan_coverage_structure_and_answerability() -> None:
     score = graders.grade_plan([case], {"p": plan}, corpus)
     assert score.coverage == 0.5
     # Task b only overlaps the corpus via stopwords/substrings ("the", "ai" in "said"),
-    # which production rank() counts but the answerability check deliberately doesn't.
+    # which neither rank() nor the answerability check counts.
     assert score.answerability == 0.5
     assert score.structural_failures == []
 

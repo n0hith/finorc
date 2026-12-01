@@ -30,7 +30,9 @@ VERIFIER_MIN_RECALL = 0.9      # 9/10
 VERIFIER_MIN_PRECISION = 0.9   # 10/11
 
 # Baseline 2026-11-30, gemini-3.5-flash-lite: Critic verdicts 5/5, catch 10/10,
-# false alarms 0/18, overrides 2/2. Planner coverage 9/9, answerability 5/8.
+# false alarms 0/18, overrides 2/2. Planner coverage 9/9, answerability 5/8
+# (7/8 since 2026-12-01, when rank() stopped matching stopwords/substrings;
+# same recorded plans, so the floor below was left unchanged).
 # Re-recording is an LLM run and won't reproduce exactly, so each floor allows
 # one miss beyond the baseline but not two.
 CRITIC_MIN_VERDICT_ACCURACY = 0.8   # 4/5

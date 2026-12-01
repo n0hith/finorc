@@ -13,10 +13,19 @@ Design notes:
   realistically need to override - keeping them in code matches the stub's
   self-contained style and avoids config surface this project doesn't need.
 - **Ranking, not search.** None of these feeds support server-side query
-  search; they're just "latest headlines" firehoses. So, like the stub, this
-  pulls a batch of recent entries from each feed and ranks them against the
-  query by keyword overlap, then returns the top `limit`. The data is real;
-  the relevance ranking is still a simple heuristic, same as Phase 1.
+  search; they're just "latest headlines" firehoses. So this pulls a batch of
+  recent entries from each feed and ranks them against the query, then
+  returns the top `limit`. Ranking counts shared *content words*: whole
+  words only (so "ai" no longer matches "said"), with stopwords and
+  research-instruction verbs ("analyze", "identify") ignored. It is still a
+  heuristic, not semantic search.
+- **Company focus.** If the research question names a company from
+  `companies.COMPANIES`, only articles that mention that company are
+  returned, even for a generic sub-task like "macro factors". If none do,
+  the result is empty. The Analyst then has nothing to cite, and the trace
+  says that no article mentioned the company, rather than answering from
+  other companies' news (which is what happened before: a Tesla question was
+  answered with Xpeng and Nvidia stories).
 - **Fails open to an empty list, per feed and overall.** A dead/slow/malformed
   feed is skipped with a loud stderr warning rather than raising - one bad feed shouldn't
   break a research run. If every feed fails, or nothing overlaps the query,
@@ -45,10 +54,12 @@ import sys
 import time
 import urllib.request
 from html import unescape
+from typing import Callable
 
 import feedparser
 
 from finagent.analysis import finbert
+from finagent.data.companies import find_companies
 from finagent.orchestration.context import DataSnippet
 
 _FEEDS: list[tuple[str, str]] = [
@@ -71,6 +82,29 @@ _CACHE_TTL_SECONDS = 600
 _USER_AGENT = "Mozilla/5.0 (compatible; FinAgentBot/1.0)"
 
 _HTML_TAG_RE = re.compile(r"<[^>]+>")
+_WORD_RE = re.compile(r"[a-z0-9]+")
+
+_STOPWORDS = frozenset(
+    """
+    a about above after again against all am an and any are as at be because been before being below
+    between both but by can could did do does doing down during each few for from further had has have
+    having he her here hers him his how i if in into is it its itself just me more most my no nor not now
+    of off on once only or other our ours out over own same she should so some such than that the their
+    theirs them then there these they this those through to too under until up very was we were what when
+    where which while who whom why will with would you your yours lately recently recent current latest
+    main key major primary amid also s t
+    """.split()
+)
+"""English function words. Matching on these made every article look relevant."""
+
+_INSTRUCTION_WORDS = frozenset(
+    """
+    analyze analyse assess describe determine evaluate examine explain explore identify investigate
+    review summarize summarise outline discuss consider factors affecting impact impacts
+    """.split()
+)
+"""Words the Planner uses to phrase a sub-task ("Analyze...", "Identify the
+factors..."). They describe the task, not the topic, so they aren't matched."""
 
 _feed_cache: dict[str, tuple[float, list[DataSnippet]]] = {}
 """feed_url -> (fetched_at_monotonic, snippets). Process-local, not persisted."""
@@ -149,13 +183,24 @@ def _fetch_one_feed(name: str, url: str) -> list[DataSnippet]:
     return snippets
 
 
-def fetch(query: str, limit: int = 3) -> list[DataSnippet]:
+def fetch(query: str, limit: int = 3, *, focus: str = "") -> list[DataSnippet]:
     """Fetch recent articles across all configured feeds and rank by relevance to `query`.
 
-    Same keyword-overlap ranking as `stub_source.fetch` - see that module's
-    docstring. Returns `[]` if every feed fails or nothing overlaps the query.
+    `focus` is the original research question, used only to detect which
+    companies the run is about (see `rank`). Returns `[]` if every feed
+    fails or nothing relevant is found.
     """
-    return rank(fetch_all(), query, limit)
+    return rank(fetch_all(), query, limit, focus=focus)
+
+
+def fetcher_for(question: str) -> Callable[[str], list[DataSnippet]]:
+    """A one-argument fetch for the Analyst, bound to the run's question.
+
+    The Analyst only passes its sub-task description. Binding the question
+    here keeps a company named in the question in focus for every sub-task,
+    without the Analyst needing to know about it.
+    """
+    return lambda query: fetch(query, focus=question)
 
 
 def fetch_all() -> list[DataSnippet]:
@@ -166,13 +211,29 @@ def fetch_all() -> list[DataSnippet]:
     return all_snippets
 
 
-def rank(all_snippets: list[DataSnippet], query: str, limit: int = 3) -> list[DataSnippet]:
-    """Dedupe and rank `all_snippets` against `query` by keyword overlap.
+def content_terms(text: str) -> set[str]:
+    """Lower-cased whole words of `text`, minus stopwords and instruction words."""
+    return {
+        w
+        for w in _WORD_RE.findall(text.lower())
+        if len(w) > 1 and w not in _STOPWORDS and w not in _INSTRUCTION_WORDS
+    }
+
+
+def rank(all_snippets: list[DataSnippet], query: str, limit: int = 3, *, focus: str = "") -> list[DataSnippet]:
+    """Dedupe and rank `all_snippets` against `query` by shared content words.
+
+    If `query` or `focus` names a known company, only snippets mentioning
+    one of those companies are kept, ranked by content-word overlap. They are
+    kept even with no other overlap, since an article about the company
+    beats an on-topic article about someone else. Otherwise a snippet needs
+    at least one shared content word to be returned.
 
     Pure function, split out from `fetch` so the Phase 6 eval harness can run
     the exact production ranking over a frozen corpus instead of live feeds.
     """
-    query_terms = set(query.lower().split())
+    query_terms = content_terms(query)
+    companies = find_companies(f"{focus} {query}")
     seen_ids: set[str] = set()
     deduped: list[DataSnippet] = []
     for snippet in all_snippets:
@@ -181,10 +242,13 @@ def rank(all_snippets: list[DataSnippet], query: str, limit: int = 3) -> list[Da
         seen_ids.add(snippet.id)
         deduped.append(snippet)
 
-    def score(snippet: DataSnippet) -> int:
-        text = f"{snippet.title} {snippet.text}".lower()
-        return sum(1 for term in query_terms if term in text)
+    def text(snippet: DataSnippet) -> str:
+        return f"{snippet.title} {snippet.text}"
 
-    ranked = sorted(deduped, key=score, reverse=True)
-    relevant = [s for s in ranked if score(s) > 0]
+    if companies:
+        deduped = [s for s in deduped if any(c.mentioned_in(text(s)) for c in companies)]
+
+    scores = {s.id: len(query_terms & content_terms(text(s))) for s in deduped}
+    ranked = sorted(deduped, key=lambda s: scores[s.id], reverse=True)
+    relevant = ranked if companies else [s for s in ranked if scores[s.id] > 0]
     return relevant[:limit]

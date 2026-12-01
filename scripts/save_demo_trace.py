@@ -39,7 +39,7 @@ def main() -> None:
     result = run_research(
         args.question,
         planner=Planner(),
-        analyst=Analyst(fetch=rss_source.fetch),
+        analyst=Analyst(fetch=rss_source.fetcher_for(args.question)),
         critic=Critic(),
         max_revisions=settings.max_revisions,
         event_sink=print_sink,

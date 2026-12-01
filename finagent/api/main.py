@@ -66,7 +66,7 @@ def _run_pipeline(question: str, events_queue: "queue.Queue[Event | object]") ->
         result = run_research(
             question,
             planner=Planner(),
-            analyst=Analyst(fetch=rss_source.fetch),
+            analyst=Analyst(fetch=rss_source.fetcher_for(question)),
             critic=Critic(),
             max_revisions=settings.max_revisions,
             event_sink=events_queue.put,
